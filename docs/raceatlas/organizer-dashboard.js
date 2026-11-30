@@ -167,6 +167,14 @@ function dailyCsvRows(data,events){
  }
  return rows.map(row=>row.map(csvValue).join(','));
 }
+function organizerShareUrl(event){
+ if(!/^ra-\d{1,8}$/.test(event.event_id))return null;
+ const url=new URL('https://trizentro.com/events/');
+ url.search=new URLSearchParams({
+  event:event.event_id,utm_source:'whatsapp',utm_medium:'share',utm_campaign:'organizer_race_share'
+ }).toString();
+ return 'https://wa.me/?text='+encodeURIComponent('Bekijk '+(event.event_name||'de wedstrijd')+' op TriZentro: '+url.href);
+}
 function render(data){
  report=data;
  populateEventFilter();
@@ -196,6 +204,13 @@ function render(data){
   claim.href='organisatoren.html?'+q.toString()+'#contact';claim.textContent='Algemeen correctieverzoek';actions.append(claim);
   const edit=document.createElement('button');edit.type='button';edit.textContent='Wijziging voorstellen';edit.addEventListener('click',()=>{void openEdit(e)});actions.prepend(edit);
   if(official){const link=document.createElement('a');link.className='button';link.href=official;link.rel='noopener noreferrer';link.target='_blank';link.textContent='Officiële website';actions.append(link)}
+  const shareUrl=organizerShareUrl(e);
+  if(shareUrl){
+   const share=document.createElement('a');
+   share.className='button';share.href=shareUrl;share.target='_blank';share.rel='noopener noreferrer';
+   share.textContent='Deel wedstrijd via WhatsApp ↗';
+   actions.append(share);
+  }
   section.append(actions);races.append(section);
  }
 }
