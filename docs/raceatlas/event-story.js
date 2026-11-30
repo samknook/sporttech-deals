@@ -10,6 +10,11 @@
   const status = document.getElementById('raceStoryStatus');
   const title = document.querySelector('main h1').textContent.trim();
   const variant = document.getElementById('raceStoryVariant');
+  const photoInput = document.getElementById('raceStoryPhoto');
+  const position = document.getElementById('raceStoryPosition');
+  const cropControls = document.getElementById('raceStoryCrop');
+  let photo;
+  let photoSelection = 0;
   const dayFormat = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit'});
   let lastVariant;
   let generation = 0;
@@ -31,59 +36,87 @@
     return lines;
   }
 
+  function drawPhoto(ctx) {
+    const scale = Math.max(1080 / photo.naturalWidth, 1920 / photo.naturalHeight);
+    const width = photo.naturalWidth * scale;
+    const height = photo.naturalHeight * scale;
+    const offset = Number(position.value) / 100;
+    ctx.drawImage(photo, (1080 - width) * offset, (1920 - height) * offset, width, height);
+
+    const shade = ctx.createLinearGradient(0, 0, 0, 1920);
+    shade.addColorStop(0, '#071925b3');
+    shade.addColorStop(0.34, '#07192500');
+    shade.addColorStop(0.47, '#07192500');
+    shade.addColorStop(0.70, '#071925e8');
+    shade.addColorStop(1, '#071925');
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, 1080, 1920);
+  }
+
   function drawCard(isFinish) {
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas unavailable');
+    ctx.textBaseline = 'top';
+    const accent = isFinish ? '#ffd873' : '#c7ff37';
     const background = ctx.createLinearGradient(0, 0, 1080, 1920);
-    background.addColorStop(0, isFinish ? '#473619' : '#173b37');
-    background.addColorStop(0.7, '#071925');
-    background.addColorStop(1, '#071925');
+    background.addColorStop(0, isFinish ? '#44311f' : '#214337');
+    background.addColorStop(0.64, '#071925');
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, 1080, 1920);
-    ctx.strokeStyle = isFinish ? '#4d4533' : '#25444a';
-    ctx.lineWidth = 3;
-    for (let x = -700; x < 1300; x += 120) {
-      ctx.beginPath();
-      ctx.moveTo(x, 1920);
-      ctx.lineTo(x + 530, 0);
-      ctx.stroke();
+    if (photo) {
+      drawPhoto(ctx);
+    } else {
+      ctx.save();
+      ctx.translate(755, 630);
+      ctx.rotate(-0.18);
+      ctx.font = 'italic 900 740px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = isFinish ? '#ffd87316' : '#c7ff3720';
+      ctx.fillText(isFinish ? '✓' : 'Z', 0, -235);
+      ctx.restore();
     }
 
-    ctx.textBaseline = 'top';
-    ctx.fillStyle = isFinish ? '#ffd873' : '#c7ff37';
-    ctx.font = '800 44px system-ui, sans-serif';
-    ctx.fillText('TRIZENTRO', 100, 280);
-    ctx.fillRect(100, 365, 115, 10);
-    ctx.font = '800 57px system-ui, sans-serif';
-    ctx.fillText(isFinish ? 'IK HEB ’M GEFINISHT' : 'IK STA AAN DE START', 100, 480, 880);
-    if (isFinish) {
-      ctx.font = '700 34px system-ui, sans-serif';
-      ctx.fillText('MEDAL MONDAY', 100, 550);
-    }
+    ctx.font = '800 38px system-ui, sans-serif';
+    ctx.fillStyle = '#071925';
+    ctx.beginPath();
+    ctx.roundRect(86, 240, 370, 78, 18);
+    ctx.fill();
+    ctx.fillStyle = accent;
+    ctx.fillText(isFinish ? 'MEDAL MONDAY' : 'RACE DAY READY', 113, 261);
 
-    let size = 116;
+    ctx.fillStyle = accent;
+    ctx.fillRect(86, 998, 112, 10);
+    ctx.font = 'italic 900 67px system-ui, sans-serif';
+    ctx.fillText(isFinish ? 'IK HEB ’M GEFINISHT' : 'IK STA AAN DE START', 86, 1040, 908);
+
+    let size = 112;
     let titleLines;
     do {
       ctx.font = '800 ' + size + 'px system-ui, sans-serif';
-      titleLines = linesFor(ctx, title, 880);
-      if (titleLines.length <= 4 || size <= 52) break;
+      titleLines = linesFor(ctx, title, 908);
+      if (titleLines.length * size * 1.04 <= 340 || size <= 46) break;
       size -= 6;
     } while (true);
     ctx.fillStyle = '#f5fbf8';
-    titleLines.forEach((line, index) => ctx.fillText(line, 100, 630 + index * size * 1.12, 880));
+    titleLines.forEach((line, index) => ctx.fillText(line, 86, 1147 + index * size * 1.04, 908));
 
-    const metadata = [dialog.dataset.raceDate, dialog.dataset.racePlace].filter(Boolean);
-    let y = Math.max(1190, 680 + titleLines.length * size * 1.12);
-    ctx.font = '650 43px system-ui, sans-serif';
-    ctx.fillStyle = '#cbded8';
-    for (const detail of metadata) {
-      ctx.fillText(detail, 100, y, 880);
-      y += 72;
-    }
+    const metadata = [dialog.dataset.raceDate, dialog.dataset.racePlace].filter(Boolean).join('  ·  ');
+    ctx.font = '650 39px system-ui, sans-serif';
+    ctx.fillStyle = '#d9e9e4';
+    ctx.fillText(metadata, 86, 1527, 908);
 
-    ctx.fillStyle = isFinish ? '#ffd873' : '#c7ff37';
-    ctx.font = '800 40px system-ui, sans-serif';
-    ctx.fillText('trizentro.com', 100, 1580);
+    ctx.strokeStyle = '#bdd4cf80';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(86, 1608);
+    ctx.lineTo(994, 1608);
+    ctx.stroke();
+    ctx.fillStyle = accent;
+    ctx.font = '800 39px system-ui, sans-serif';
+    ctx.fillText('TRIZENTRO', 86, 1640);
+    ctx.textAlign = 'right';
+    ctx.fillText('trizentro.com', 994, 1640);
+    ctx.textAlign = 'left';
   }
 
   function prepareCard() {
@@ -142,6 +175,38 @@
     dialog.showModal();
     if (lastVariant !== variant.value) prepareCard();
   }
+
+  photoInput.addEventListener('change', async () => {
+    const selected = photoInput.files[0];
+    if (!selected) return;
+    const current = ++photoSelection;
+    const url = URL.createObjectURL(selected);
+    const image = new Image();
+    try {
+      image.src = url;
+      await image.decode();
+      if (current !== photoSelection) return;
+      photo = image;
+      position.value = '50';
+      cropControls.hidden = false;
+      prepareCard();
+    } catch {
+      if (current === photoSelection) {
+        photoInput.value = '';
+        status.textContent = 'Deze foto kon niet worden geopend. Probeer een JPG of PNG.';
+      }
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  });
+  position.addEventListener('change', prepareCard);
+  document.getElementById('removeRaceStoryPhoto').addEventListener('click', () => {
+    ++photoSelection;
+    photo = null;
+    photoInput.value = '';
+    cropControls.hidden = true;
+    prepareCard();
+  });
 
   variant.addEventListener('change', prepareCard);
   openButton.hidden = false;
