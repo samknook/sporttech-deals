@@ -139,6 +139,7 @@ async function init(){
   };
   $('more').onclick=()=>{state.limit+=24;render()};
   $('openSite').onclick=()=>open('https://trizentro.com/events/');
+  $('submitRace').onclick=()=>open('https://trizentro.com/organisatoren/?utm_source=trizentro_app&utm_medium=referral&utm_campaign=app_event_submission#aanmelden');
   $('refresh').onclick=()=>refreshCatalogue();
   $('detailClose').onclick=()=>$('raceDetail').close();
   $('raceDetail').addEventListener('close',()=>{activeRace=null});
