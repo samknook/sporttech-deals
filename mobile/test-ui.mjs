@@ -27,10 +27,13 @@ try{
  await page.locator('article').first().waitFor();
  await page.locator('#search').fill('zz-onbekende-wedstrijd');
  await page.getByText('Geen wedstrijden gevonden.').waitFor();
+ const suggest=page.getByRole('button',{name:'Geef een ontbrekende wedstrijd door ↗'});
+ await suggest.waitFor();
  await page.locator('#confirmedOnly').check();
  await page.locator('#resetFilters').click();
  assert.equal(await page.locator('#search').inputValue(),'');
  assert.equal(await page.locator('#confirmedOnly').isChecked(),false);
+ assert.equal(await suggest.count(),0);
  await page.locator('article').first().waitFor();
  await page.locator('[data-sport="Triatlon"]').click();
  await page.locator('#search').fill('Almére RBR');

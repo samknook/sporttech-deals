@@ -4,6 +4,7 @@ import {Browser} from '@capacitor/browser';
 import {Share} from '@capacitor/share';
 import {selectRaces,toggleRace,validateCatalogue,raceCountdown,seasonShareText,sharedTriZentroUrl,radarStatus,radarRaces} from './model.mjs';
 const $=id=>document.getElementById(id),key='trizentro.native.saved.v1';
+const submissionUrl='https://trizentro.com/organisatoren/?utm_source=trizentro_app&utm_medium=referral&utm_campaign=app_event_submission#aanmelden';
 const radarKey='trizentro.native.radar.v1';
 const catalogueKey='trizentro.native.catalogue.v1',feed='https://trizentro.com/app-catalogue.json';
 const state={events:[],saved:[],watched:[],query:'',sport:'',confirmedOnly:false,tab:'discover',limit:24,asOf:'',generatedAt:'',busy:false,refreshing:false};
@@ -94,6 +95,12 @@ function render(){
  $('shareSeason').hidden=!list.length;
  $('races').replaceChildren(...list.slice(0,state.limit).map(radar?radarCard:card));
  if(!about&&!list.length)$('races').append(node('p',radar?'Je radar is leeg. Open een wedstrijd en zet deze op je radar.':season?'Je hebt nog geen wedstrijden bewaard.':'Geen wedstrijden gevonden.','caption'));
+ if(state.tab==='discover'&&!list.length){
+  const suggestions=document.createElement('div');
+  suggestions.className='actions';
+  suggestions.append(button('Geef een ontbrekende wedstrijd door ↗',()=>open(submissionUrl)));
+  $('races').append(suggestions);
+ }
  const missing=(season?state.saved:radar?state.watched:[]).filter(id=>!state.events.some(e=>e.id===id)).length;
  if(missing)$('races').append(node('p',missing+' wedstrijd(en) ontbreken in de huidige kalender. Je keuzes blijven behouden.','caption'));
  $('refresh').hidden=about;
@@ -139,7 +146,7 @@ async function init(){
   };
   $('more').onclick=()=>{state.limit+=24;render()};
   $('openSite').onclick=()=>open('https://trizentro.com/events/');
-  $('submitRace').onclick=()=>open('https://trizentro.com/organisatoren/?utm_source=trizentro_app&utm_medium=referral&utm_campaign=app_event_submission#aanmelden');
+  $('submitRace').onclick=()=>open(submissionUrl);
   $('refresh').onclick=()=>refreshCatalogue();
   $('detailClose').onclick=()=>$('raceDetail').close();
   $('raceDetail').addEventListener('close',()=>{activeRace=null});
