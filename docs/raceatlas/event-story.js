@@ -9,7 +9,10 @@
   const share = document.getElementById('shareRaceStory');
   const status = document.getElementById('raceStoryStatus');
   const title = document.querySelector('main h1').textContent.trim();
-  let preparing;
+  const variant = document.getElementById('raceStoryVariant');
+  const dayFormat = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit'});
+  let lastVariant;
+  let generation = 0;
   let file;
 
   function linesFor(ctx, text, width) {
@@ -28,16 +31,16 @@
     return lines;
   }
 
-  function drawCard() {
+  function drawCard(isFinish) {
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas unavailable');
     const background = ctx.createLinearGradient(0, 0, 1080, 1920);
-    background.addColorStop(0, '#173b37');
+    background.addColorStop(0, isFinish ? '#473619' : '#173b37');
     background.addColorStop(0.7, '#071925');
     background.addColorStop(1, '#071925');
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, 1080, 1920);
-    ctx.strokeStyle = '#25444a';
+    ctx.strokeStyle = isFinish ? '#4d4533' : '#25444a';
     ctx.lineWidth = 3;
     for (let x = -700; x < 1300; x += 120) {
       ctx.beginPath();
@@ -47,12 +50,16 @@
     }
 
     ctx.textBaseline = 'top';
-    ctx.fillStyle = '#c7ff37';
+    ctx.fillStyle = isFinish ? '#ffd873' : '#c7ff37';
     ctx.font = '800 44px system-ui, sans-serif';
     ctx.fillText('TRIZENTRO', 100, 280);
     ctx.fillRect(100, 365, 115, 10);
     ctx.font = '800 57px system-ui, sans-serif';
-    ctx.fillText('IK STA AAN DE START', 100, 480, 880);
+    ctx.fillText(isFinish ? 'IK HEB ’M GEFINISHT' : 'IK STA AAN DE START', 100, 480, 880);
+    if (isFinish) {
+      ctx.font = '700 34px system-ui, sans-serif';
+      ctx.fillText('MEDAL MONDAY', 100, 550);
+    }
 
     let size = 116;
     let titleLines;
@@ -74,20 +81,36 @@
       y += 72;
     }
 
-    ctx.fillStyle = '#c7ff37';
+    ctx.fillStyle = isFinish ? '#ffd873' : '#c7ff37';
     ctx.font = '800 40px system-ui, sans-serif';
     ctx.fillText('trizentro.com', 100, 1580);
   }
 
   function prepareCard() {
-    drawCard();
-    return new Promise((resolve, reject) => {
+    const selected = variant.value;
+    const isFinish = selected === 'finish';
+    const current = ++generation;
+    file = null;
+    share.hidden = true;
+    download.hidden = true;
+    if (download.hasAttribute('href')) {
+      URL.revokeObjectURL(download.href);
+      download.removeAttribute('href');
+    }
+    status.textContent = 'Je kaart wordt gemaakt…';
+    const fail = () => {
+      lastVariant = null;
+      status.textContent = 'De kaart kon niet worden gemaakt. Je kunt de wedstrijdlink delen via Meer opties.';
+    };
+    try {
+      drawCard(isFinish);
       canvas.toBlob(blob => {
+        if (current !== generation) return;
         if (!blob) {
-          reject(new Error('Image unavailable'));
+          fail();
           return;
         }
-        const filename = 'trizentro-' + dialog.dataset.raceId + '-story.png';
+        const filename = 'trizentro-' + dialog.dataset.raceId + (isFinish ? '-finish' : '-story') + '.png';
         download.href = URL.createObjectURL(blob);
         download.download = filename;
         download.hidden = false;
@@ -100,22 +123,27 @@
           }
         }
         status.textContent = '';
-        resolve();
       }, 'image/png');
-    });
-  }
-
-  function openStory() {
-    dialog.showModal();
-    if (!preparing) {
-      status.textContent = 'Je kaart wordt gemaakt…';
-      preparing = Promise.resolve().then(prepareCard).catch(() => {
-        status.textContent = 'De kaart kon niet worden gemaakt. Je kunt de wedstrijdlink delen via Meer opties.';
-        preparing = null;
-      });
+      lastVariant = selected;
+    } catch {
+      fail();
     }
   }
 
+  function openStory() {
+    const today = dayFormat.format(new Date());
+    const raceDay = dialog.dataset.raceDay;
+    const finishAvailable = /^\d{4}-\d{2}-\d{2}$/.test(raceDay) && raceDay < today;
+    document.getElementById('raceStoryChoice').hidden = !finishAvailable;
+    const day = new Date(today + 'T00:00:00Z');
+    const daysSinceRace = (day.getTime() - Date.parse(raceDay)) / 86400000;
+    if (!finishAvailable) variant.value = 'start';
+    else if (!lastVariant && day.getUTCDay() === 1 && daysSinceRace <= 3) variant.value = 'finish';
+    dialog.showModal();
+    if (lastVariant !== variant.value) prepareCard();
+  }
+
+  variant.addEventListener('change', prepareCard);
   openButton.hidden = false;
   openButton.addEventListener('click', openStory);
   document.getElementById('closeRaceStory').addEventListener('click', () => dialog.close());
