@@ -128,6 +128,11 @@ function detail(e,fromLink=false){
  whatsappRaceUrl.searchParams.set('utm_medium','share');
  whatsappRaceUrl.searchParams.set('utm_campaign','athlete_race_share');
  const whatsapp=el('a','Deel via WhatsApp ↗','ra-detail-secondary');whatsapp.href='https://wa.me/?text='+encodeURIComponent('Bekijk '+e.name+' op TriZentro: '+whatsappRaceUrl.href);whatsapp.target='_blank';whatsapp.rel='noopener noreferrer';whatsapp.setAttribute('aria-label','Deel '+e.name+' via WhatsApp');actions.append(whatsapp);
+ if(!e.liveOnly){
+  const story=el('a','Deel mijn racekaart ↗','ra-detail-secondary');
+  const storyUrl=new URL(eventLink(e));storyUrl.hash='storykaart';
+  story.href=storyUrl.href;actions.append(story);
+ }
  // Organizers can claim an existing race directly, preserving its canonical ID.
  // A claim is a review request, never automatic control of the event record.
  const claim=el('button','Ik organiseer dit evenement','ra-detail-secondary');
