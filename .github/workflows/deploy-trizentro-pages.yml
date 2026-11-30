@@ -18,6 +18,7 @@ on:
       - 'tests/test-trizentro-filter-usability.cjs'
       - 'tests/test-trizentro-race-card-ux.cjs'
       - 'tests/test-trizentro-visual-polish.cjs'
+      - 'tests/test-trizentro-pwa.cjs'
       - 'tests/test-trizentro-registration-radar.cjs'
       - 'tests/test-trizentro-referrer-attribution.cjs'
       - 'tests/test-trizentro-legacy-canonical.cjs'
@@ -27,6 +28,8 @@ on:
       - 'scripts/build-trizentro-event-pages.cjs'
       - 'scripts/trizentro-mobile-catalogue.cjs'
       - 'scripts/build-trizentro-platform-shell.cjs'
+      - 'scripts/build-trizentro-app-icons.cjs'
+      - 'scripts/build-trizentro-offline-season.cjs'
       - 'scripts/build-trizentro-seo-hubs.cjs'
       - '.github/trizentro-domain.json'
       - '.github/workflows/deploy-trizentro-pages.yml'
@@ -39,6 +42,8 @@ on:
       - 'scripts/build-trizentro-event-pages.cjs'
       - 'scripts/trizentro-mobile-catalogue.cjs'
       - 'scripts/build-trizentro-platform-shell.cjs'
+      - 'scripts/build-trizentro-app-icons.cjs'
+      - 'scripts/build-trizentro-offline-season.cjs'
       - 'scripts/build-trizentro-seo-hubs.cjs'
   workflow_dispatch:
 permissions:
@@ -85,6 +90,7 @@ jobs:
             tests/test-trizentro-filter-usability.cjs \
             tests/test-trizentro-race-card-ux.cjs \
             tests/test-trizentro-visual-polish.cjs \
+            tests/test-trizentro-pwa.cjs \
             tests/test-trizentro-registration-radar.cjs \
             tests/test-trizentro-referrer-attribution.cjs \
             tests/test-trizentro-legacy-canonical.cjs \
