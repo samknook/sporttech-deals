@@ -78,3 +78,13 @@ body.tz-race-detail .race-action-panel :is(a,button,summary):focus-visible{outli
  body.tz-race-detail .race-action-panel h2{font-size:20px}
  body.tz-race-detail .fact{padding:12px}
 }
+body.tz-race-detail .race-story-dialog{box-sizing:border-box;width:min(30rem,calc(100% - 1.5rem));max-height:calc(100% - 1.5rem);border:1px solid #dce6e5;border-radius:18px;padding:18px;background:#fff;color:#102b32}
+body.tz-race-detail .race-story-dialog::backdrop{background:#061921c9}
+body.tz-race-detail .race-story-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+body.tz-race-detail .race-story-heading h2{margin:0;font-size:1.2rem}
+body.tz-race-detail .race-story-dialog canvas{display:block;width:auto;height:min(46vh,23rem);max-width:100%;margin:12px auto;border-radius:12px;background:#071925}
+body.tz-race-detail .race-story-dialog p{font-size:.875rem;line-height:1.5;color:#385a57}
+body.tz-race-detail .race-story-actions{display:flex;flex-wrap:wrap;gap:8px}
+body.tz-race-detail .race-story-dialog :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid #b9d5c8;border-radius:9px;background:#edf8e2;color:#153f34;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}
+body.tz-race-detail .race-story-dialog [hidden],body.tz-race-detail #openRaceStory[hidden]{display:none}
+body.tz-race-detail #raceStoryStatus:empty{display:none}
