@@ -90,3 +90,11 @@ body.tz-race-detail .race-story-dialog [hidden],body.tz-race-detail #openRaceSto
 body.tz-race-detail #raceStoryStatus:empty{display:none}
 body.tz-race-detail #raceStoryChoice:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:.875rem;font-weight:650}
 body.tz-race-detail #raceStoryVariant{max-width:100%;min-height:40px;padding:6px;border:1px solid #b9d5c8;border-radius:8px;background:white;color:#153f34;font:inherit}
+body.tz-race-detail .race-story-dialog canvas{height:min(39vh,21rem)}
+body.tz-race-detail .race-story-photo-controls{padding:12px;border:1px solid #dce6e5;border-radius:10px;background:#f6faf8}
+body.tz-race-detail .race-story-photo-label,body.tz-race-detail #raceStoryCrop label{display:block;margin-bottom:6px;font-size:.875rem;font-weight:750}
+body.tz-race-detail #raceStoryPhoto{width:100%;font:inherit;font-size:.8125rem}
+body.tz-race-detail #raceStoryCrop:not([hidden]){display:grid;gap:4px;margin-top:10px}
+body.tz-race-detail #raceStoryPosition{width:100%;accent-color:#37705c}
+body.tz-race-detail #removeRaceStoryPhoto{justify-self:start;min-height:36px;padding:5px 9px}
+body.tz-race-detail #raceStoryPhotoHelp{margin:6px 0 0}
