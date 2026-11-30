@@ -124,8 +124,16 @@ jobs:
         run: |
           test -f docs/index.html
           test -f docs/events/index.html
-          test -s docs/app-catalogue.json
-          node -e "const {validateCatalogue}=require('./scripts/trizentro-mobile-catalogue.cjs'); const c=validateCatalogue(require('./docs/app-catalogue.json')); if(!c)process.exit(1); console.log('Verified '+c.events.length+' public app events')"
+          node <<'JS'
+          const { existsSync } = require('node:fs');
+          const { validateCatalogue } = require('./scripts/trizentro-mobile-catalogue.cjs');
+          const feed = validateCatalogue(require('./docs/app-catalogue.json'));
+          if (!feed || !feed.events.some(event => event.id === 'ra-219')) throw Error('Invalid public app catalogue');
+          for (const event of feed.events) {
+            if (!existsSync('docs' + new URL(event.detail).pathname)) throw Error('Missing race page for ' + event.id);
+          }
+          console.log('Verified ' + feed.events.length + ' public app events and their detail routes');
+          JS
           test -f docs/ontdek/hardloopwedstrijden-2027/index.html
           test -f docs/ontdek/gravel-evenementen-2027/index.html
           grep -q '/ontdek/hardloopwedstrijden-2027/' docs/sitemap.xml
@@ -194,9 +202,8 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in $(seq 1 12); do
-            if curl -fsSL --max-time 20 "https://trizentro.com/app-catalogue.json?release=${{ github.sha }}" -o /tmp/tri-app-catalogue &&
-               grep -Fq '"schemaVersion":1' /tmp/tri-app-catalogue &&
-               grep -Fq '"id":"ra-219"' /tmp/tri-app-catalogue; then
+            if curl -fsSL --max-time 20 "https://trizentro.com/app-catalogue.json?release=${{ github.sha }}" -o /tmp/tri-app-catalogue.json &&
+               jq -e '.schemaVersion == 1 and any(.events[]; .id == "ra-219")' /tmp/tri-app-catalogue.json > /dev/null; then
               echo 'Public app catalogue is live'
               exit 0
             fi

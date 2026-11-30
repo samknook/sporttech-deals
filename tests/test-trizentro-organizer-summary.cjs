@@ -47,3 +47,29 @@ test('organizer summary only copies on user click and handles clipboard absence'
  assert.ok(js.includes("navigator.clipboard.writeText(summary)"));
  assert.ok(js.includes("Automatisch kopiëren is niet beschikbaar."));
 });
+
+test('organizer can download the scoped text summary without clipboard permission',()=>{
+ assert.ok(html.includes('id="downloadSummary" type="button" disabled'));
+ const download=js.slice(js.indexOf("$('downloadSummary').addEventListener"),js.indexOf("$('exportDaily').addEventListener"));
+ assert.match(download,/const events=selectedEvents\(\)/);
+ assert.match(download,/organizerSummaryText\(report,events\)/);
+ assert.match(download,/text\/plain;charset=utf-8/);
+ assert.doesNotMatch(download,/clipboard/);
+});
+
+test('organizer WhatsApp link opens the public race by ID and attributes campaign traffic',()=>{
+ const start=js.indexOf('function organizerShareUrl(');
+ const end=js.indexOf('function render(data)',start);
+ const share=vm.runInNewContext(js.slice(start,end)+';organizerShareUrl',{URL,URLSearchParams});
+ const whatsapp=new URL(share({event_id:'ra-219',event_name:'RBR Almere & Tijdrit'}));
+ assert.equal(whatsapp.origin,'https://wa.me');
+ const text=whatsapp.searchParams.get('text');
+ assert.match(text,/RBR Almere & Tijdrit/);
+ const target=new URL(text.split(' op TriZentro: ')[1]);
+ assert.equal(target.origin,'https://trizentro.com');
+ assert.equal(target.pathname,'/events/');
+ assert.equal(target.searchParams.get('event'),'ra-219');
+ assert.equal(target.searchParams.get('utm_source'),'whatsapp');
+ assert.equal(target.searchParams.get('utm_campaign'),'organizer_race_share');
+ assert.equal(share({event_id:'../private'}),null);
+});
