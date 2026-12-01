@@ -75,7 +75,7 @@
     ctx.textBaseline='top';
     const line=(t,x,y,size,color=ink,weight=800,max=W-2*P)=>{ctx.font=weight+' '+size+'px system-ui, sans-serif';ctx.fillStyle=color;ctx.fillText(t,x,y,max);};
     if(hasPhoto){
-      const ph=Math.round(H*.48),pw=W;
+      const ph=Math.round(H*(H===1080?.39:.45)),pw=W;
       const scale=Math.max(pw/photo.naturalWidth,ph/photo.naturalHeight);
       const w=photo.naturalWidth*scale,h=photo.naturalHeight*scale,offset=Number(position.value)/100;
       ctx.save();ctx.beginPath();ctx.rect(0,0,pw,ph);ctx.clip();ctx.drawImage(photo,(pw-w)*offset,(ph-h)*offset,w,h);ctx.restore();
@@ -86,7 +86,7 @@
       ctx.save();ctx.globalAlpha=.07;ctx.translate(W*.72,H*.26);ctx.rotate(-.16);
       line(isFinish?'✓':'Z',-250,-170,Math.round(H*.35),ink,900,900);ctx.restore();
     }
-    const start=hasPhoto?Math.round(H*.48):Math.round(H*.20);
+    const start=hasPhoto?Math.round(H*(H===1080?.39:.45)):Math.round(H*.20);
     const footer=H-140;
     const heading=isFinish?badge.value:'IK DOE MEE.';
     line(heading,P,start,hasPhoto?48:64,accent,900);
