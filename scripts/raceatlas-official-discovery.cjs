@@ -100,7 +100,10 @@ function raceLike(name){
 }
 function parseEvent(item,page,source,today){
  const name=clean(item.name);
- if(name.length<MIN_NAME||name.length>145||!raceLike(name))return null;
+ const status=String(item.eventStatus||'').replace(/^https?:\/\/schema\.org\//,'');
+ if(status&&status!=='EventScheduled')return null;
+ const approvedSeries=source.autoPublishName&&normalize(name)===normalize(source.autoPublishName);
+ if(name.length<MIN_NAME||name.length>145||(!raceLike(name)&&!approvedSeries))return null;
  const date=eventDate(item.startDate,today);
  if(!date)return null;
  const loc=[item.location].flat().find(v=>v&&typeof v==='object'&&v['@type']!=='VirtualLocation');
@@ -110,6 +113,8 @@ function parseEvent(item,page,source,today){
  const origin=new URL(page);
  const own=safeUrl(item.url||page,origin.hostname);
  if(!own)return null;
+ const verified=approvedSeries&&[item['@type']].flat().includes('SportsEvent')
+  &&item.url&&normalizedUrl(own)===normalizedUrl(page)&&normalizedUrl(page)===normalizedUrl(source.url);
  const locationName=typeof loc?.name==='string'?clean(loc.name):'';
  const addressCountry=typeof address==='object'?clean(address.addressCountry?.name||address.addressCountry):'';
  const key=normalizedUrl(own)+'|'+normalize(name)+'|'+date;
@@ -121,7 +126,8 @@ function parseEvent(item,page,source,today){
   country:source.country||addressCountry||'Nederland',
   officialEventUrl:own,source:page,verifiedOn:today,dateEvidence:'official',
   registrationStatus:'check',status:'source',major:false,sourceType:'organizer',
-  sourceMethod:'official_jsonld_event',locationName
+  sourceMethod:'official_jsonld_event',locationName,
+  ...(verified?{verification:'official_structured_source'}:{})
  };
 }
 function sameRace(a,b){
@@ -135,7 +141,7 @@ function sourceMatch(a,b){
  const url=normalizedUrl(a.officialEventUrl);
  if(!url||url.endsWith('://'))return false;
  const pathPart=new URL(url).pathname.replace(/\/$/,'');
- if(pathPart.length<4)return false; // root page never identifies one event
+ if(pathPart.length<4&&b.verification!=='official_structured_source')return false;
  return url===normalizedUrl(b.officialEventUrl)&&normalize(a.name)===normalize(b.name)
    &&String(a.date||'').slice(0,4)===b.date.slice(0,4);
 }
@@ -189,11 +195,11 @@ function choose(observed,catalog,previous,today){
   }
   const other=[...auto.values()].find(e=>sameRace(e,race));
   if(other){
-   if(other.date===race.date){continue}
-   if(normalizedUrl(other.officialEventUrl)===normalizedUrl(race.officialEventUrl)){
-    auto.set(other.id,{...other,...race,id:other.id,verifiedOn:today});
+   if(race.verification==='official_structured_source'&&!other.verification
+    &&normalizedUrl(other.officialEventUrl)===normalizedUrl(race.officialEventUrl)){
+    auto.set(other.id,{...other,...race,id:other.id});
     changed.push({id:other.id,name:race.name,date:race.date,officialEventUrl:race.officialEventUrl});
-   }else review.push({name:race.name,date:race.date,reason:'auto_event_date_conflict',url:race.officialEventUrl});
+   }
    continue;
   }
   if(seenIds.has(race.id)||auto.has(race.id)&&!sameRace(auto.get(race.id),race)){
@@ -289,7 +295,11 @@ async function discover(config,catalog,previous,opts={}){
   }
   sourceResults.push(site);
  }
- const unique=[...new Map(events.map(e=>[e.id,e])).values()];
+ const byId=new Map();
+ for(const event of events){
+  if(!byId.has(event.id)||event.verification==='official_structured_source')byId.set(event.id,event);
+ }
+ const unique=[...byId.values()];
  const result=choose(unique,catalog,previous,today);
  return {...result,sourceResults,pagesChecked:pageCount,structuredEvents:unique.length,contentChanges,plainCandidates:plainCandidates.slice(0,200),sourceState:{version:1,sources:fingerprints}};
 }

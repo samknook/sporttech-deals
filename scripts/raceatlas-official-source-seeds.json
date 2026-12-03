@@ -2,6 +2,13 @@
   "description": "First-party event organizers or direct public authority event notices only. Curated URLs; no competitor calendars. discover:false prevents scanning unrelated links.",
   "sources": [
     {
+      "url": "https://www.gpgrootegmondpieregmond.nl/",
+      "sport": "Fietsen",
+      "country": "Nederland",
+      "discover": false,
+      "autoPublishName": "GP Groot Egmond-Pier-Egmond"
+    },
+    {
       "url": "https://www.acwaterland.nl/twiskemolenloop/",
       "sport": "Hardlopen",
       "country": "Nederland",
