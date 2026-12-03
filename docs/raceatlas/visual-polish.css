@@ -241,3 +241,14 @@ body:has(.tzSportFilter) #explore .toolbar .primaryFilters{grid-template-columns
 #explore .tzResultSort{display:flex;align-items:center;gap:8px}
 #explore .tzResultSort label{margin:0}
 #explore .tzResultSort select{width:auto;min-height:44px;padding:8px 12px}
+
+#explore .raCardFollow,#savedCards .raCardFollow{padding:0 18px}
+#explore .raCardFollow button,#savedCards .raCardFollow button{
+ display:inline-flex;align-items:center;gap:7px;min-height:44px;
+ margin-top:4px;padding:8px 11px;border:1px solid #cfdfd8;border-radius:9px;
+ background:#f6faf8;color:#204b42;font-size:12px;font-weight:800;
+}
+.raCardFollow button:focus-visible{outline:3px solid #227a51;outline-offset:2px}
+.raCardFollow button.ra-set{box-shadow:inset 4px 0 #408450;background:#e8f4e3!important}
+.raRegistrationStatus--unknown{background:#f0f3f5;color:#465b62}
+@media(max-width:700px){#explore .raCardFollow,#savedCards .raCardFollow{padding-inline:14px}}

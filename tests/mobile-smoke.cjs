@@ -77,8 +77,14 @@ async function test(){
   const card=page.locator('#cards .card').first();
   assert.equal(await card.locator('.ra-card-save').isVisible(),true);
   assert.equal(await card.locator('.ra-detail-btn').isVisible(),true);
+  const alert=card.locator('.ra-alert-btn');
+  assert.equal(await alert.isVisible(),true);
+  await alert.click();
+  const dialog=page.locator('.ra-dialog');
+  await dialog.waitFor({state:'visible'});
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({state:'hidden'});
   await card.locator('.raCardMore > summary').click();
-  assert.equal(await card.locator('.ra-alert-btn').isVisible(),true);
   assert.equal(await card.locator('.tz-race-share').isVisible(),true);
   // Saving a race is immediate and can be managed without an account.
   await card.locator('.ra-card-save').click();
