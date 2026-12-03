@@ -211,5 +211,30 @@
       share.disabled = false;
     }
   });
+  document.getElementById('copyRaceStoryLink').addEventListener('click', async () => {
+    const link = new URL(location.pathname, location.origin);
+    link.search = new URLSearchParams({
+      utm_source: 'instagram',
+      utm_medium: 'social',
+      utm_campaign: variant.value === 'finish' ? 'medal_monday_story' : 'race_start_story'
+    }).toString();
+    const field = document.getElementById('raceStoryLink');
+    const linkStatus = document.getElementById('raceStoryLinkStatus');
+    try {
+      await navigator.clipboard.writeText(link.href);
+      field.hidden = true;
+      linkStatus.textContent = 'Link gekopieerd. Plak hem in de linksticker van je Instagram-verhaal.';
+    } catch {
+      field.value = link.href;
+      field.hidden = false;
+      field.focus();
+      field.select();
+      linkStatus.textContent = 'Kopieer de geselecteerde link en plak hem in je linksticker.';
+    }
+  });
+  variant.addEventListener('change', () => {
+    document.getElementById('raceStoryLink').hidden = true;
+    document.getElementById('raceStoryLinkStatus').textContent = '';
+  });
   if (location.hash === '#storykaart') openStory();
 })();
