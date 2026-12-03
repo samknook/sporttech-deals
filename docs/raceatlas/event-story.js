@@ -16,6 +16,8 @@
   let photo;
   let photoSelection = 0;
   const dayFormat = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit'});
+  const linkField = document.getElementById('raceStoryLink');
+  const linkStatus = document.getElementById('raceStoryLinkStatus');
   let lastVariant;
   let generation = 0;
   let file;
@@ -108,6 +110,10 @@
   function prepareCard() {
     syncControls();
     const selected = variant.value;
+    if (lastVariant !== selected) {
+      linkField.hidden = true;
+      linkStatus.textContent = '';
+    }
     const isFinish = selected === 'finish';
     const current = ++generation;
     file = null;
@@ -218,23 +224,17 @@
       utm_medium: 'social',
       utm_campaign: variant.value === 'finish' ? 'medal_monday_story' : 'race_start_story'
     }).toString();
-    const field = document.getElementById('raceStoryLink');
-    const linkStatus = document.getElementById('raceStoryLinkStatus');
     try {
       await navigator.clipboard.writeText(link.href);
-      field.hidden = true;
+      linkField.hidden = true;
       linkStatus.textContent = 'Link gekopieerd. Plak hem in de linksticker van je Instagram-verhaal.';
     } catch {
-      field.value = link.href;
-      field.hidden = false;
-      field.focus();
-      field.select();
+      linkField.value = link.href;
+      linkField.hidden = false;
+      linkField.focus();
+      linkField.select();
       linkStatus.textContent = 'Kopieer de geselecteerde link en plak hem in je linksticker.';
     }
-  });
-  variant.addEventListener('change', () => {
-    document.getElementById('raceStoryLink').hidden = true;
-    document.getElementById('raceStoryLinkStatus').textContent = '';
   });
   if (location.hash === '#storykaart') openStory();
 })();
