@@ -730,3 +730,22 @@ body.tz-performance .tz-sport-switch [role="tab"]:focus-visible{
 .raCardActions .tz-race-share:hover{background:#e7f7d0!important;border-color:#a4df49!important}
 .raCardActions .tz-race-share:focus-visible{outline:3px solid #a4df49!important;outline-offset:2px!important}
 @media(max-width:600px){.raCardActions .tz-race-share{min-height:40px!important;padding:8px 10px!important}}
+
+/* Focused page entrances share the same palette and spacing as the calendar. */
+body:has(#navSaved.current) > .hero{display:none}
+body:has(#navSaved.current) #savedPage{padding-top:24px}
+body.tz-account-page .tz-account-hero{background:linear-gradient(112deg,#0b1827,#14383b)}
+.tz-account-season{
+ display:inline-flex;align-items:center;min-height:44px;margin-top:12px;
+ padding:8px 13px;border:1px solid #a1c9bf;border-radius:10px;color:#fff;
+ font-weight:750;text-decoration:none;
+}
+.tz-account-season:hover,.tz-account-season:focus-visible{background:#ffffff24}
+body.tz-performance:not(.tz-organizer-page) .tz-page-hero,
+body.tz-performance:not(.tz-organizer-page) .tz-page-hero>.tz-hero-inner{min-height:0!important}
+body.tz-performance:not(.tz-organizer-page) .tz-page-hero>.tz-hero-inner{padding-block:30px 50px!important}
+body.tz-organizer-page .tz-page-hero,
+body.tz-organizer-page .tz-page-hero>.tz-hero-inner{min-height:0!important}
+body.tz-organizer-page .tz-page-hero>.tz-hero-inner{padding-block:32px 48px!important}
+body.tz-organizer-page .orgActions a{min-height:44px}
+body.tz-organizer-page .orgBenefits article{border-top:3px solid #a9d743}

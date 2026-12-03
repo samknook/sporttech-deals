@@ -98,3 +98,14 @@ body.tz-race-detail #raceStoryCrop:not([hidden]){display:grid;gap:4px;margin-top
 body.tz-race-detail #raceStoryPosition{width:100%;accent-color:#37705c}
 body.tz-race-detail #removeRaceStoryPhoto{justify-self:start;min-height:36px;padding:5px 9px}
 body.tz-race-detail #raceStoryPhotoHelp{margin:6px 0 0}
+
+body.tz-race-detail .race-date-summary{
+ display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;
+ margin:14px 0 0;padding:12px 15px;border-radius:12px;
+ background:#edf5e6;color:#153a2c;
+}
+body.tz-race-detail .race-date-summary span{font-size:.875rem}
+body.tz-race-detail .race-intro{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+body.tz-race-detail .race-share-actions{display:flex;gap:8px;margin:12px 0 0}
+body.tz-race-detail .race-share-actions>*{min-height:44px;padding:8px 11px;font-size:.8125rem;background:#f6faf8}
+@media(max-width:700px){body.tz-race-detail .race-intro{grid-template-columns:minmax(0,1fr)}}
