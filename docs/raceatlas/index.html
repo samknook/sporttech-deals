@@ -159,6 +159,7 @@ header,.hero{background:#0c1925}.nav{max-width:1320px;padding-top:17px;padding-b
 @media(max-width:700px){.raSeasonHealthList{grid-template-columns:1fr}}
 
 /* Season registration monitor: source-aware and no unverifiable open-now claims. */
+.raRegistrationNext{display:block;color:#194e37;font-size:13px;font-weight:800}
 .raRegistrationFilter{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:750;font-size:13px}
 .raRegistrationFilter input{accent-color:#196246}
 .raRegistrationActions{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
@@ -737,11 +738,11 @@ function registrationCalendarItems(items,today=localIsoDate()){
  for(const event of items){
   if(!event.officialEventUrl&&!event.registrationInfoUrl)continue;
   const info=[
-   {field:'registrationDate',type:'opening',title:'Inschrijving opent (volgens bron)'},
-   {field:'registrationEndDate',type:'deadline',title:'Gepubliceerde inschrijfdeadline'}
+   {date:event.registrationDate||event.registrationOpenAt,type:'opening',title:'Inschrijving opent (volgens bron)'},
+   {date:event.registrationEndDate,type:'deadline',title:'Gepubliceerde inschrijfdeadline'}
   ];
   for(const entry of info){
-   const day=event[entry.field];
+   const day=entry.date;
    if(!/^20\d{2}-\d{2}-\d{2}$/.test(day||'')||day<today)continue;
    results.push({id:event.id,date:day,type:entry.type,title:entry.title+' — '+event.name,source:event.registrationInfoUrl||event.officialEventUrl});
   }
@@ -799,15 +800,31 @@ function renderRegistrationWatch(items,states){
  if(!visibleItems.length){
   const msg=document.createElement('p');msg.className='raRegistrationEmpty';msg.textContent='Geen inschrijvingen meer te regelen in je selectie.';root.append(msg);return
  }
- const order={attention:0,upcoming:1,closed:2,review:3,unknown:4};
- const sorted=visibleItems.map(e=>({e,insight:registrationInsight(e)})).sort((a,b)=>order[a.insight.kind]-order[b.insight.kind]||sortKey(a.e).localeCompare(sortKey(b.e)));
- for(const {e,insight} of sorted){
+ const today=localIsoDate();
+ const order={attention:0,upcoming:1,review:2,unknown:3,closed:4};
+ const sorted=visibleItems.map(e=>{
+  const insight=registrationInsight(e,today);
+  const planned=!['registered','waitlist'].includes(states[e.id]);
+  const next=planned&&insight.kind!=='closed'&&(!e.date||e.date>=today)
+   ?registrationCalendarItems([e],today)[0]:undefined;
+  return {e,insight,next,planned};
+ }).sort((a,b)=>Number(b.planned)-Number(a.planned)
+  ||(a.next?.date||'9999').localeCompare(b.next?.date||'9999')
+  ||order[a.insight.kind]-order[b.insight.kind]
+  ||sortKey(a.e).localeCompare(sortKey(b.e)));
+ for(const {e,insight,next} of sorted){
   const row=document.createElement('article');row.className='raRegistrationItem '+insight.kind;
   const info=document.createElement('div');info.className='raRegistrationInfo';
   const name=document.createElement('strong');name.textContent=e.name;
   const state=document.createElement('span');state.className='raRegistrationState';state.textContent=insight.title;
   const detail=document.createElement('small');detail.textContent=insight.detail;
-  info.append(name,state,detail);
+  info.append(name,state);
+  if(next){
+   const date=document.createElement('time');date.className='raRegistrationNext';date.dateTime=next.date;
+   date.textContent=(next.type==='opening'?'Opening volgens bron':'Deadline volgens bron')+' · '+dateLabel(next.date);
+   info.append(date);
+  }
+  info.append(detail);
   const personal=document.createElement('label');personal.className='raMyRegistration';personal.textContent='Mijn inschrijving';
   const choice=document.createElement('select');choice.setAttribute('aria-label','Mijn inschrijfstatus voor '+e.name);
   choice.dataset.raRegistration=e.id;
