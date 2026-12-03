@@ -1,27 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-17",
+  "generatedAt": "2026-12-03",
   "events": [
-    {
-      "id": "ra-82077176",
-      "name": "Onderlinge clubcross 2",
-      "date": "2026-11-28",
-      "place": "streekbos",
-      "sport": "Hardlopen",
-      "discipline": "Weg",
-      "distance": "Afstanden bij organisator",
-      "country": "Nederland",
-      "officialEventUrl": "https://www.savatletiek.nl/event/onderlineg-clubcross-2/",
-      "source": "https://www.savatletiek.nl/wedstrijden/kalender/",
-      "verifiedOn": "2026-11-17",
-      "dateEvidence": "official",
-      "registrationStatus": "check",
-      "status": "source",
-      "major": false,
-      "sourceType": "organizer",
-      "sourceMethod": "official_jsonld_event",
-      "locationName": "streekbos"
-    },
     {
       "id": "ra-87827541",
       "name": "Noordkop Duincross",
@@ -161,6 +141,26 @@
       "sourceType": "organizer",
       "sourceMethod": "official_jsonld_event",
       "locationName": "streekbos"
+    },
+    {
+      "id": "ra-88589885",
+      "name": "Kloetloop",
+      "date": "2027-03-14",
+      "place": "Grootebroek",
+      "sport": "Hardlopen",
+      "discipline": "Weg",
+      "distance": "Afstanden bij organisator",
+      "country": "Nederland",
+      "officialEventUrl": "https://www.savatletiek.nl/event/kloetloop-2/",
+      "source": "https://www.savatletiek.nl/wedstrijden/kalender/",
+      "verifiedOn": "2026-12-03",
+      "dateEvidence": "official",
+      "registrationStatus": "check",
+      "status": "source",
+      "major": false,
+      "sourceType": "organizer",
+      "sourceMethod": "official_jsonld_event",
+      "locationName": "SAV"
     }
   ],
   "updates": []
