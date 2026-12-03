@@ -252,3 +252,6 @@ body:has(.tzSportFilter) #explore .toolbar .primaryFilters{grid-template-columns
 .raCardFollow button.ra-set{box-shadow:inset 4px 0 #408450;background:#e8f4e3!important}
 .raRegistrationStatus--unknown{background:#f0f3f5;color:#465b62}
 @media(max-width:700px){#explore .raCardFollow,#savedCards .raCardFollow{padding-inline:14px}}
+
+#explore .cards.listMode :is(.raCardFollow,.raCardMore){grid-column:2;min-width:0}
+#explore .cards.listMode .raCardVisual{grid-row:1/5!important}
