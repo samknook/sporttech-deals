@@ -1,7 +1,29 @@
-/* Verified organizer facts checked 2026-11-12. Manual evidence gate. */
+/* Verified organizer facts. Check dates are recorded per event. */
 (() => {
   'use strict';
   const facts={
+    'ra-1':{
+      registrationInfoUrl:'https://www.midwintermarathon.nl/inschrijven/',
+      source:'https://www.midwintermarathon.nl/nieuws/midwinter-marathon-2027-is-uitverkocht/',
+      sourceCheckedOn:'2026-12-03',sourceType:'organizer',
+      registrationStatus:'sold_out',
+      registrationStatusNote:'Alle afstanden zijn uitverkocht. De organisator verwijst voor startbewijzen naar officiële doorverkoopplatforms per wedstrijddag.'
+    },
+    'ra-2':{
+      registrationInfoUrl:'https://www.groetuitschoorlrun.nl/inschrijven',
+      registrationUrl:'https://atleta.cc/e/nhIVEGVsZzI9/tickets',
+      source:'https://www.groetuitschoorlrun.nl/inschrijven',
+      sourceCheckedOn:'2026-12-03',sourceType:'organizer',
+      registrationStatus:'mixed',
+      registrationStatusNote:'De individuele 10 km, 21,1 km en 30 km zijn uitverkocht. De organisator meldt dat inschrijven voor de Kids Run en Business Run nog mogelijk is.'
+    },
+    'ra-446':{
+      registrationInfoUrl:'https://www.sylvestercross.nl/inschrijven',
+      source:'https://www.sylvestercross.nl/inschrijven',
+      sourceCheckedOn:'2026-12-03',sourceType:'organizer',
+      registrationStatus:'check',
+      registrationStatusNote:'Inschrijfvoorwaarden verschillen per onderdeel. Voor wedstrijdlopers loopt de online voorinschrijving tot en met 6 december. Bekijk per onderdeel de voorwaarden bij de organisator.'
+    },
     'ra-194':{
       date:'2026-12-29',dateEvidence:'official',
       officialEventUrl:'https://www.drenthe200.nl/',
