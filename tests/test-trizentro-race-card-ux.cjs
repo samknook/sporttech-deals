@@ -19,7 +19,7 @@ test('cards present save and details before optional registration action',()=>{
 });
 test('secondary actions remain accessible through a native disclosure',()=>{
  assert.ok(card.includes('<details class="raCardMore"><summary>Meer opties</summary>'));
- assert.ok(card.includes('class="ra-alert-btn"'),'Reminder action missing');
+ assert.ok(primary.includes('class="ra-alert-btn"'),'Reminder must be visible before the disclosure');
  assert.ok(card.includes('class="tz-race-share"'),'Share action missing');
  assert.ok(card.includes('data-ra-outbound="organizer"'),'Official website tracking missing');
  assert.ok(card.includes('card.querySelector(\'.tz-race-share\').onclick'),'Share handler missing');

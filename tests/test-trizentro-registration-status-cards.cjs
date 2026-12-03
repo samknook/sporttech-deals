@@ -16,7 +16,8 @@ test('race card status does not confuse a link with confirmed open registrations
  assert.equal(classify({registrationStatus:'sold_out',registrationUrl:'https://example.org/register'}).label,'Uitverkocht volgens bron');
  assert.equal(classify({registrationStatus:'not_open'}).label,'Inschrijving opent later');
  assert.equal(classify({registrationStatus:'mixed'}).label,'Beschikbaarheid verschilt per afstand');
- assert.equal(classify({registrationStatus:'unknown'}),null);
+ assert.equal(classify({registrationStatus:'unknown'}).label,'Inschrijfstatus onbekend');
+ assert.equal(classify({registrationInfoUrl:'https://example.org/info'}).label,'Officiële inschrijfinfo beschikbaar');
 });
 test('status badges are rendered on calendar cards with safe escaped labels',()=>{
  const card=html.slice(end,html.indexOf('function renderCards(',end));
