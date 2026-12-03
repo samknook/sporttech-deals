@@ -8,7 +8,7 @@ on:
       - 'tests/test-raceatlas-official-discovery.cjs'
       - '.github/workflows/raceatlas-auto-discovery.yml'
   schedule:
-    - cron: '15 5 * * *'
+    - cron: '15 */3 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -52,7 +52,7 @@ jobs:
             git push origin HEAD:main
             if [ "$PUBLISH_SITE" = true ]; then
               # GITHUB_TOKEN pushes do not automatically trigger push workflows.
-              gh workflow run publish-site.yml --ref main
+              gh workflow run deploy-trizentro-pages.yml --ref main
             fi
           fi
       - name: Preserve discovery evidence and ambiguous candidates
@@ -66,7 +66,7 @@ jobs:
             out/raceatlas-plain-html-review.csv
           if-no-files-found: warn
           retention-days: 30
-      - name: Explain daily results in workflow summary
+      - name: Explain discovery results in workflow summary
         if: always()
         run: |
           if [ -f out/raceatlas-discovery-report.md ]; then
