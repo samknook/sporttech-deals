@@ -192,8 +192,9 @@ body{background:var(--tz-polish-bg)!important}
 #savedPage .tz-season-shortcuts{gap:8px}
 #savedPage .tz-season-shortcuts a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:600px){
- .hero .tzHeroActions{display:grid;grid-template-columns:1fr;margin-top:17px}
- .hero .tzHeroActions .tzHeroDiscover,.hero .tzHeroActions #raHeroAccount{width:100%!important}
+ .hero .heroin{padding-top:20px;padding-bottom:45px}
+ .hero .tzHeroActions{margin-top:12px}
+ .hero .tzHeroActions .tzHeroDiscover,.hero .tzHeroActions #raHeroAccount{min-height:44px!important;padding:8px 11px!important;gap:6px}
  #savedPage .savedActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
  #savedPage #raShareSeason{grid-column:1/-1}
  #savedPage :is(.raSeasonGoals,.raMonthPlanner,.raRegistrationWatch,.raSeasonHealth,.raRecommendations){padding:16px;border-radius:15px}
@@ -235,3 +236,8 @@ body:has(.tzSportFilter) #explore .toolbar .primaryFilters{grid-template-columns
  #explore .tzSportFilter{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
  #explore .tzSportFilter button{min-height:44px;font-size:12px;padding:8px}
 }
+
+
+#explore .tzResultSort{display:flex;align-items:center;gap:8px}
+#explore .tzResultSort label{margin:0}
+#explore .tzResultSort select{width:auto;min-height:44px;padding:8px 12px}
