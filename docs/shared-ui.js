@@ -20,7 +20,7 @@ const organizerRoot=routePath('organisatoren/');
 const getLang=()=>{const queryLang=new URLSearchParams(location.search).get('lang');if(queryLang==='nl'||queryLang==='en')return queryLang;if(/\/en\.html$/.test(path))return 'en';try{return localStorage.getItem('trizentro.language')||localStorage.getItem('raceatlas-language-v1')||'nl'}catch{return 'nl'}};
 const tr=(nl,en)=>getLang()==='en'?en:nl;
 const link=(p,hash='')=>p+(getLang()==='en'?'?lang=en':'')+hash;
-const isOrganizer=path.includes('/organisatoren.html')||/\/organisatoren\/?$/.test(path);
+const isOrganizer=/\/(organisatoren|organizer-dashboard|organizer-review-admin)\.html$/.test(path)||/\/organisatoren\/?$/.test(path);
 const isPerformance=/\/performance\/?$/.test(path)||/\/(performance|calculator|triathlon-calculator|pace-calculator|race-dashboard|race-fuel-planner|race-planner|70-3-raceplan|70-3-readiness-check|70-3-eindtijd-calculator|goal-feasibility|race-day-timeline|triatlon-afstanden|first-70-3-race-week-checklist)\.html$/.test(path);
 const isDiscovery=/\/ontdek\//.test(path);
 const isSeason=(isEvents&&['#mijn-seizoen','#saved'].includes(location.hash))||/\/seizoen\/?$/.test(path);
@@ -226,6 +226,33 @@ for(const item of items){
  a.href=item.url;a.textContent=tr(item.nl,item.en);
  footerLinks.append(a);
 }
+const main=document.querySelector('main');
+const skip=main?document.createElement('a'):null;
+if(skip){
+ if(!main.id)main.id='tz-main';
+ if(!main.hasAttribute('tabindex'))main.tabIndex=-1;
+ skip.className='tz-skip-link';
+ skip.href=location.pathname+location.search+'#'+encodeURIComponent(main.id);
+ skip.textContent=tr('Naar hoofdinhoud','Skip to main content');
+ skip.addEventListener('click',event=>{
+  event.preventDefault();
+  main.focus({preventScroll:true});
+  main.scrollIntoView({block:'start',behavior:'instant'});
+ });
+ document.body.prepend(skip);
+}
+// Canonical routes use a legacy asset base. Local anchors still belong to the current page.
+if(document.querySelector('base[href]')){
+ document.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const anchor=event.target.closest?.('a[href^="#"]');
+  const hash=anchor?.getAttribute('href');
+  if(!hash||hash==='#'||anchor.target||!document.getElementById(hash.slice(1)))return;
+  event.preventDefault();
+  if(location.hash===hash)document.getElementById(hash.slice(1)).scrollIntoView();
+  else location.hash=hash;
+ });
+}
 const footer=document.createElement('footer');
 footer.className='tz-global-footer';
 const name=document.createElement('strong');
@@ -264,6 +291,7 @@ const updatePlatformLanguage=()=>{
  heading.textContent=tr('Navigatie','Navigation');
  menuButton.setAttribute('aria-label',menu.hidden?tr('Open navigatiemenu','Open navigation menu'):tr('Sluit navigatiemenu','Close navigation menu'));
  document.querySelector('.tz-mobile-destinations')?.setAttribute('aria-label',tr('Snelle navigatie','Quick navigation'));
+ if(skip)skip.textContent=tr('Naar hoofdinhoud','Skip to main content');
  footerLinks.setAttribute('aria-label',tr('TriZentro onderdelen','TriZentro sections'));
  for(const button of nav.querySelectorAll('#raLanguageSwitch button')){
   const code=button.dataset.language;

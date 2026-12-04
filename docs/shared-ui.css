@@ -790,3 +790,49 @@ body.tz-discovery-page .tz-page-hero{
 .tz-discovery-content .race p,.tz-discovery-content .note{font-size:.875rem;line-height:1.55;color:#425b65}
 .tz-discovery-content .source{font-size:.875rem;font-weight:750}
 .tz-discovery-content .other{line-height:2}
+
+/* Apply the same type rhythm and surfaces to the main product journeys. */
+.tz-skip-link{
+ position:absolute;z-index:110;top:8px;left:8px;transform:translateY(-180%);
+ padding:12px 16px;border-radius:10px;background:var(--tz-lime);
+ color:var(--tz-navy);font-weight:850;text-decoration:none;
+}
+.tz-skip-link:focus{transform:none}
+body.tz-account-page .tz-account-hero{
+ background:repeating-linear-gradient(130deg,transparent 0 64px,#91d86816 65px 66px,transparent 67px 98px),linear-gradient(110deg,#081b28,#123a3f);
+}
+body.tz-account-page .tz-account-hero h1{font-style:italic;overflow-wrap:anywhere}
+body.tz-account-page .tz-account-card{
+ border:1px solid var(--tz-stroke);border-radius:17px;box-shadow:var(--tz-elev);
+}
+body.tz-account-page .tz-account-card h2,
+body.tz-organizer-page .tz-page-main h2,
+body.tz-performance .tz-panel-heading,
+#savedPage .sectionHeading h2,
+#explore .headerlist h2{
+ letter-spacing:-.043em;line-height:1.16;text-wrap:balance;
+}
+body.tz-organizer-page .orgActions a{
+ display:inline-flex;align-items:center;justify-content:center;text-align:center;
+}
+body.tz-organizer-page .orgActions .orgActionPrimary{
+ background:var(--tz-lime)!important;color:var(--tz-navy)!important;
+}
+body.tz-performance .tz-tool-card:focus-within,
+#explore article.card:focus-within,#savedCards article.card:focus-within,
+.tz-discovery-content .race:focus-within{
+ border-color:#79a847!important;box-shadow:0 10px 24px #132e2420;
+}
+body.tz-race-detail .race-date-summary{
+ border-left:4px solid #78a746;background:#edf5e6;
+}
+body.tz-race-detail main>h1{
+ padding-bottom:7px;margin-bottom:0;font-style:italic;letter-spacing:-.055em;
+}
+body.tz-race-detail .race-action-panel{
+ border-top:3px solid #88af52;
+}
+body.tz-race-detail .race-action-panel .race-secondary summary:focus-visible{
+ outline-offset:0;
+}
+.tz-discovery-content .race-title:focus-visible{border-radius:3px}

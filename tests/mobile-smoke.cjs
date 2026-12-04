@@ -104,6 +104,13 @@ async function test(){
   assert.equal(await page.locator('.race-secondary [data-ra-outbound="organizer"]').isVisible(),true);
   assert.equal(await page.locator('#shareRaceStatus').getAttribute('role'),'status');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Detail page should not overflow horizontally');
+  await page.goto(base+'/organisatoren/',{waitUntil:'domcontentloaded'});
+  await page.locator('.tz-skip-link').focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>document.activeElement?.tagName),'MAIN');
+  await page.locator('.orgActionPrimary').click();
+  assert.equal(new URL(page.url()).pathname,'/organisatoren/','Local anchor must stay on the canonical page');
+  assert.equal(new URL(page.url()).hash,'#aanmelden');
   console.log('PASS: mobile discovery, filters, save, season and focused race-detail actions');
  }catch(err){
   try{await page.screenshot({path:'mobile-smoke-failure.png',fullPage:true})}catch{}
