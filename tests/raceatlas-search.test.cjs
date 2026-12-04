@@ -262,3 +262,13 @@ test('Registration date exports include only future sourced exact calendar days,
  assert.match(text,/niet live bijgewerkt/);
  assert.match(page,/id="raRegistrationIcs"/);
 });
+
+test('Egmond combination searches return both stages while EPE stays cycling-specific',()=>{
+ const matches=new Function(sourceFunction('searchNormalized')+';'+sourceFunction('searchMatches')+';return searchMatches')();
+ const results=query=>dataset.filter(event=>matches(event,normalize(query))).map(event=>event.id).sort();
+ for(const query of ['Egmond combi','JOIN Combiklassement','combiweekend Egmond']){
+  assert.deepEqual(results(query),['ra-0','ra-460']);
+ }
+ assert.ok(results('EPE').includes('ra-460'));
+ assert.ok(!results('EPE').includes('ra-0'));
+});
