@@ -255,3 +255,21 @@ body:has(.tzSportFilter) #explore .toolbar .primaryFilters{grid-template-columns
 
 #explore .cards.listMode :is(.raCardFollow,.raCardMore){grid-column:2;min-width:0}
 #explore .cards.listMode .raCardVisual{grid-row:1/5!important}
+
+/* The calendar list keeps the race data beside its date and trims repeated artwork text. */
+#explore .cards.listMode .raCardVisual .raIllustrationText{display:none}
+#explore .cards.listMode .raDistanceTag{display:inline-flex}
+#explore .cards.listMode .raCardBody{align-self:start}
+#explore .cards.listMode .raCardFollow{padding-inline:10px}
+@media(min-width:751px){
+ #explore .cards.listMode .card{
+  grid-template-columns:104px minmax(0,1.3fr) minmax(220px,.8fr)!important;
+  grid-template-rows:auto auto auto!important;align-items:start;
+ }
+ #explore .cards.listMode .raCardVisual{grid-row:1/4!important}
+ #explore .cards.listMode .raCardBody{grid-row:1/4}
+ #explore .cards.listMode :is(.raCardActions,.raCardFollow,.raCardMore){grid-column:3!important}
+ #explore .cards.listMode .raCardActions{grid-row:1;padding-bottom:0}
+ #explore .cards.listMode .raCardFollow{grid-row:2;padding-inline:18px}
+ #explore .cards.listMode .raCardMore{grid-row:3;padding-top:0}
+}
