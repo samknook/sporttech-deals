@@ -5,6 +5,10 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const base=path.resolve(__dirname,'../docs');
 const pages=JSON.parse(fs.readFileSync(path.join(__dirname,'../config/trizentro-public-pages.json'),'utf8')).pages;
+// Index curated, substantial category landing pages generated from verified 2027 races.
+const seoManifest=path.join(base,'ontdek/manifest.json');
+const seoPages=fs.existsSync(seoManifest)?JSON.parse(fs.readFileSync(seoManifest,'utf8')):[];
+for(const page of seoPages)pages.push('ontdek/'+page.slug+'/index.html');
 const eventsDir=path.join(base,'raceatlas/wedstrijden');
 if(fs.existsSync(eventsDir))for(const filename of fs.readdirSync(eventsDir)){if(filename.endsWith('.html'))pages.push('raceatlas/wedstrijden/'+filename)}
 // Content-derived asset versions prevent browser caches from serving old shared navigation.
@@ -44,9 +48,6 @@ for(const rel of pages){
 }
 // Clean public destinations. Each is built from the same source as its legacy
 // address, rather than maintaining independent copies of page content.
-// Index curated, substantial category landing pages generated from verified 2027 races.
-const seoManifest=path.join(base,'ontdek/manifest.json');
-const seoPages=fs.existsSync(seoManifest)?JSON.parse(fs.readFileSync(seoManifest,'utf8')):[];
 const routes=[
  {source:'raceatlas/index.html',destination:'events/index.html',base:'../raceatlas/',canonical:'events/'},
  {source:'raceatlas/index.html',destination:'seizoen/index.html',base:'../raceatlas/',canonical:'seizoen/'},

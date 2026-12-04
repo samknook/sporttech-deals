@@ -749,3 +749,44 @@ body.tz-organizer-page .tz-page-hero>.tz-hero-inner{min-height:0!important}
 body.tz-organizer-page .tz-page-hero>.tz-hero-inner{padding-block:32px 48px!important}
 body.tz-organizer-page .orgActions a{min-height:44px}
 body.tz-organizer-page .orgBenefits article{border-top:3px solid #a9d743}
+
+/* Common brand details and the discovery page template. */
+body>.tz-site-header::after{
+ content:"";display:block;height:3px;
+ background:linear-gradient(112deg,var(--tz-lime) 0%,var(--tz-lime) 14%,#267b70 14%,#267b70 25%,#174554 25%,transparent 68%);
+}
+body>.tz-global-footer{
+ border-top:3px solid var(--tz-lime);background:var(--tz-navy);
+}
+.tz-discovery-page main{margin:0;padding:0;max-width:none}
+.tz-discovery-inner{box-sizing:border-box;width:min(100%,1380px);margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
+body.tz-discovery-page .tz-page-hero{
+ padding:0!important;min-height:0!important;
+ background:repeating-linear-gradient(130deg,transparent 0 64px,#91d86816 65px 66px,transparent 67px 98px),linear-gradient(110deg,#081b28,#123a3f)!important;
+}
+.tz-discovery-page .tz-page-hero .tz-discovery-inner{padding-block:clamp(26px,5vw,65px)}
+.tz-discovery-page .tz-page-hero h1{max-width:22ch;margin:0 0 12px;font-style:italic;font-size:clamp(32px,5vw,64px);line-height:1.04}
+.tz-discovery-page .tz-page-hero p{max-width:65ch;line-height:1.55}
+.tz-discovery-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tz-discovery-actions a{
+ display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;
+ box-sizing:border-box;border:1px solid #88a6aa;border-radius:10px;color:#fff;text-decoration:none;font-weight:800;
+}
+.tz-discovery-actions .tz-discovery-primary{background:var(--tz-lime);border-color:var(--tz-lime);color:var(--tz-navy)}
+.tz-discovery-actions a:hover{filter:brightness(.92)}
+.tz-discovery-content{padding-block:24px 48px}
+.tz-discovery-content h2{font-size:clamp(21px,3vw,30px);letter-spacing:-.03em}
+.tz-discovery-content .races{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));
+ gap:14px;list-style:none;padding:0;
+}
+.tz-discovery-content .race{
+ background:var(--tz-panel);border:1px solid var(--tz-stroke);border-top:3px solid #83b74e;
+ border-radius:14px;padding:16px;box-shadow:var(--tz-elev);overflow-wrap:anywhere;
+}
+.tz-discovery-content a{color:var(--tz-action)}
+.tz-discovery-content .race-title{font-size:1.125rem;font-weight:850;text-decoration:none}
+.tz-discovery-content .race-title:hover{text-decoration:underline}
+.tz-discovery-content .race p,.tz-discovery-content .note{font-size:.875rem;line-height:1.55;color:#425b65}
+.tz-discovery-content .source{font-size:.875rem;font-weight:750}
+.tz-discovery-content .other{line-height:2}

@@ -13,6 +13,12 @@ assert.ok(robots.includes('Sitemap: https://trizentro.com/sitemap.xml'),'Incorre
 assert.ok(!robots.includes('samknook.github.io'),'Old domain must not be promoted');
 assert.ok(!sitemap.includes('samknook.github.io'),'Old sitemap URL found');
 assert.ok(!sitemap.includes('/raceatlas/wedstrijden/'),'Old race detail URLs found');
+for(const {slug} of JSON.parse(fs.readFileSync(base+'ontdek/manifest.json','utf8'))){
+ const discovery=fs.readFileSync(base+'ontdek/'+slug+'/index.html','utf8');
+ assert.match(discovery,/class="tz-site-header"/,'Discovery page needs shared navigation: '+slug);
+ assert.match(discovery,/shared-ui\.css\?v=[a-f0-9]+/,'Discovery page needs the shared theme: '+slug);
+ assert.match(discovery,/shared-ui\.js\?v=[a-f0-9]+/,'Discovery page needs the shared footer and navigation: '+slug);
+}
 const sharedNav=fs.readFileSync(base+'shared-ui.js','utf8');
 assert.ok(sharedNav.includes("const isEventDetail=/\\/events\\/wedstrijden\\/"),
  'Individual event pages must be recognized in shared navigation');
