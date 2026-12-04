@@ -3,6 +3,8 @@
   "pages": [
     "raceatlas/index.html",
     "raceatlas/organisatoren.html",
+    "raceatlas/organizer-dashboard.html",
+    "raceatlas/organizer-review-admin.html",
     "raceatlas/over.html",
     "raceatlas/privacy.html",
     "raceatlas/gegevenskwaliteit.html",

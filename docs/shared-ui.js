@@ -22,10 +22,11 @@ const tr=(nl,en)=>getLang()==='en'?en:nl;
 const link=(p,hash='')=>p+(getLang()==='en'?'?lang=en':'')+hash;
 const isOrganizer=path.includes('/organisatoren.html')||/\/organisatoren\/?$/.test(path);
 const isPerformance=/\/performance\/?$/.test(path)||/\/(performance|calculator|triathlon-calculator|pace-calculator|race-dashboard|race-fuel-planner|race-planner|70-3-raceplan|70-3-readiness-check|70-3-eindtijd-calculator|goal-feasibility|race-day-timeline|triatlon-afstanden|first-70-3-race-week-checklist)\.html$/.test(path);
+const isDiscovery=/\/ontdek\//.test(path);
 const isSeason=(isEvents&&['#mijn-seizoen','#saved'].includes(location.hash))||/\/seizoen\/?$/.test(path);
 const isAccount=/\/account\/?$/.test(path)||location.hash==='#mijn-account';
 const items=[
- {id:'events',nl:'Events',en:'Events',icon:'⌕',url:link(root),active:(isEvents||isEventDetail)&&!isSeason},
+ {id:'events',nl:'Events',en:'Events',icon:'⌕',url:link(root),active:(isEvents||isEventDetail)&&!isSeason||isDiscovery},
  {id:'season',nl:'Mijn seizoen',en:'My season',icon:'☆',url:link(seasonRoot),active:isSeason},
  {id:'performance',nl:'Performance',en:'Performance',icon:'⚡',url:link(performanceRoot),active:isPerformance},
  {id:'account',nl:'Mijn account',en:'My account',icon:'♙',url:link(accountRoot),active:isAccount},
@@ -225,16 +226,13 @@ for(const item of items){
  a.href=item.url;a.textContent=tr(item.nl,item.en);
  footerLinks.append(a);
 }
-const footerHost=document.querySelector('body>footer,body .foot,body .tz-footer');
-if(footerHost){footerHost.append(footerLinks);}
-else{
- const footer=document.createElement('footer');footer.className='tz-global-footer';
- const name=document.createElement('strong');name.textContent='TriZentro';
- const summary=document.createElement('span');summary.textContent=tr('Ontdek. Plan. Race.','Discover. Plan. Race.');
- footer.append(name,summary,footerLinks);document.body.append(footer);
-}
+const footer=document.createElement('footer');
+footer.className='tz-global-footer';
+const name=document.createElement('strong');
+name.textContent='TriZentro';
+footer.append(name,footerLinks);
+document.body.append(footer);
 
-// Clean season/account routes reuse the Events engine and open the correct view.
 if(isEvents){
  if(isAccount)navigateLocal('account');
  else if(isSeason)navigateLocal('season');
