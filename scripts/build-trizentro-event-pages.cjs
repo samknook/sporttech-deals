@@ -118,6 +118,21 @@ const normalizedSport=e=>{
 };
 const today=new Date().toISOString().slice(0,10);
 const eligibleRelated=list.filter(x=>/^ra-\d{1,8}$/.test(x.id||'')&&x.dateEvidence==='official'&&/^20\d{2}-\d{2}-\d{2}$/.test(x.date||'')&&x.date>=today&&eventSpecificOfficial(x.officialEventUrl));
+function egmondCombi(event){
+ const stages = [
+  {id:'ra-460', date:'2027-01-09', label:'Bekijk de strandrace op zaterdag'},
+  {id:'ra-0', date:'2027-01-10', label:'Bekijk de hardloopwedstrijd op zondag'}
+ ];
+ const current = stages.find(stage => stage.id === event.id && stage.date === event.date);
+ if (!current) return '';
+ const partner = stages.find(stage => stage !== current);
+ const race = list.find(item => item.id === partner.id && item.date === partner.date);
+ if (!race) return '';
+ return '<section class="prep-card" aria-labelledby="egmondCombiHeading"><h2 id="egmondCombiHeading">JOIN Combiklassement</h2>'
+  + '<p>Op 9 januari fiets je Egmond-Pier-Egmond. Op 10 januari loop je de kwart of halve marathon. Samen tellen ze mee voor het combiklassement. Je schrijft je voor beide wedstrijden apart in.</p>'
+  + '<p><a href="/events/wedstrijden/'+safe(filename(race))+'">'+partner.label+'</a></p>'
+  + '<a href="https://www.gpgrootegmondpieregmond.nl/combiklassement">Zo meld je je aan voor het combiklassement ↗</a></section>';
+}
 function relatedRaces(event){
  const sport=normalizedSport(event);
  if(sport==='other')return '';
@@ -201,6 +216,7 @@ for(const e of list){
  '<details class="race-secondary"><summary>Meer opties</summary><div class="actions">'+(registrationCta||registrationInfoCta?cta:'')+'<button id="shareRace" type="button">Deel wedstrijdlink ↗</button><a href="/events/?event='+encodeURIComponent(e.id)+'">Open in wedstrijdkalender</a><a href="/performance/">Bereid je voor ↗</a></div><p id="shareRaceStatus" role="status" aria-live="polite" class="event-share-status"></p></details></section>',
  '<section class="hero tz-race-hero">'+image+(!hasLicensedImage&&!generatedImagePath?illustration:'')+'</section></div>',
  '<section class="facts" aria-label="Wedstrijdinformatie">'+facts+'</section>',
+ egmondCombi(e),
  courseAndWeather(e,official),
  relatedRaces(e),
  '<section class="prep-card event-claim" aria-labelledby="eventClaimHeading"><h2 id="eventClaimHeading">Organiseer je dit evenement?</h2><p>Vraag beheer aan om wedstrijddetails, inschrijfinformatie of het parcours door te geven. TriZentro controleert je aanvraag.</p><a href="'+safe(claimUrl)+'">Claim je evenement ↗</a></section>',

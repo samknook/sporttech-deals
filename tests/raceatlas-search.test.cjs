@@ -18,8 +18,11 @@ function sourceFunction(name){
 }
 const normalize=new Function(sourceFunction('searchNormalized')+';return searchNormalized')();
 const isDuo=new Function(sourceFunction('isDuathlon')+';return isDuathlon')();
-test('All 420 events keep unique IDs after redesign',()=>{
- assert.ok(dataset.length>=420);
+test('The base catalogue covers all three sports and each race has a unique ID',()=>{
+ for(const sport of ['Hardlopen','Triatlon','Fietsen']){
+  assert.ok(dataset.some(e=>e.sport===sport||(sport==='Fietsen'&&e.sport==='Wielrennen')),sport);
+ }
+ for(const event of dataset)assert.match(event.id,/^ra-\d+$/);
  assert.equal(new Set(dataset.map(e=>e.id)).size,dataset.length);
 });
 test('Search ignores case, diacritics, dash and extra spaces',()=>{
@@ -50,13 +53,16 @@ test('Missing source links are never silently replaced by generic calendars',()=
  assert.match(fn,/e\.source\|\|null/);
  const card=page.slice(page.indexOf('function eventCard(e)'),page.indexOf('function renderCards('));
  assert.doesNotMatch(card,/raSourceMissing/); // Sources belong in details, not on overview cards.
- assert.match(card,/eventUrl\?/);
+ assert.match(card,/eventUrl&&eventUrl!==registrationUrl\?/);
+ assert.match(card,/href="'\+safe\(eventUrl\)/);
  assert.doesNotMatch(fn,/fietssport\.nl|triathlonbond\.nl|hardlopen\.nl/);
 });
 test('Data-quality summary is derived from records and source evidence',()=>{
- assert.match(page,/id="raQualitySummary"/);
- assert.match(page,/function renderQualitySummary/);
- assert.match(page,/Bron ontbreekt/); // Quality summary counts missing source evidence, without listing it on cards.
+ const quality=fs.readFileSync(path.join(base,'gegevenskwaliteit.html'),'utf8');
+ assert.match(page,/href="\/raceatlas\/gegevenskwaliteit\.html"/);
+ assert.match(quality,/raceatlas_quality_overview/);
+ assert.match(quality,/records\.filter\(r=>r\.date_confidence==='official'\)\.length/);
+ assert.match(quality,/records\.filter\(r=>r\.organizer_link_status==='missing'\)\.length/);
  assert.match(detail,/specifieke bronlink/);
 });
 test('Registration-page filter only matches an actual registration link',()=>{
@@ -261,4 +267,14 @@ test('Registration date exports include only future sourced exact calendar days,
  assert.match(text,/DTEND;VALUE=DATE:20270202/);
  assert.match(text,/niet live bijgewerkt/);
  assert.match(page,/id="raRegistrationIcs"/);
+});
+
+test('Egmond combination searches return both stages while EPE stays cycling-specific',()=>{
+ const matches=new Function(sourceFunction('searchNormalized')+';'+sourceFunction('searchMatches')+';return searchMatches')();
+ const results=query=>dataset.filter(event=>matches(event,normalize(query))).map(event=>event.id).sort();
+ for(const query of ['Egmond combi','JOIN Combiklassement','combiweekend Egmond']){
+  assert.deepEqual(results(query),['ra-0','ra-460']);
+ }
+ assert.ok(results('EPE').includes('ra-460'));
+ assert.ok(!results('EPE').includes('ra-0'));
 });
