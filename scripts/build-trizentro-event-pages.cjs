@@ -129,9 +129,9 @@ function egmondCombi(event){
  const race = list.find(item => item.id === partner.id && item.date === partner.date);
  if (!race) return '';
  return '<section class="prep-card" aria-labelledby="egmondCombiHeading"><h2 id="egmondCombiHeading">JOIN Combiklassement</h2>'
-  + '<p>Op 9 januari fiets je Egmond-Pier-Egmond. Op 10 januari loop je de kwart of halve marathon. Samen tellen ze mee voor het combiklassement. Je schrijft je voor beide wedstrijden apart in.</p>'
+  + '<p>Het JOIN Combiklassement combineert Egmond-Pier-Egmond op 9 januari met de kwart of halve marathon op 10 januari. Beide loopafstanden zijn uitverkocht en de wachtlijst is gesloten. Check de officiële voorwaarden als je al voor beide wedstrijden bent ingeschreven.</p>'
   + '<p><a href="/events/wedstrijden/'+safe(filename(race))+'">'+partner.label+'</a></p>'
-  + '<a href="https://www.gpgrootegmondpieregmond.nl/combiklassement">Zo meld je je aan voor het combiklassement ↗</a></section>';
+  + '<a href="https://www.gpgrootegmondpieregmond.nl/combiklassement">Officiële voorwaarden JOIN Combiklassement ↗</a></section>';
 }
 function relatedRaces(event){
  const sport=normalizedSport(event);
@@ -185,7 +185,7 @@ for(const e of list){
  const registrationLink=valid(e.registrationUrl);
  const registrationInfo=valid(e.registrationInfoUrl);
  const registrationInfoCta=registrationInfo&&registrationInfo!==link&&registrationInfo!==registrationLink?
-  '<a class="primary" href="'+safe(registrationInfo)+'" target="_blank" rel="noopener noreferrer" data-ra-event="'+safe(e.id)+'" data-ra-outbound="organizer">Officiële inschrijfinfo ↗</a>':'';
+  '<a class="primary" href="'+safe(registrationInfo)+'" target="_blank" rel="noopener noreferrer" data-ra-event="'+safe(e.id)+'" data-ra-outbound="organizer">'+safe(e.registrationInfoLabel||'Officiële inschrijfinfo ↗')+'</a>':'';
 
  const registrationCta=registrationLink&&registrationLink!==link?
   '<a class="primary" href="'+safe(registrationLink)+'" target="_blank" rel="noopener noreferrer" data-ra-event="'+safe(e.id)+'" data-ra-outbound="registration">Naar inschrijving ↗</a>':'';
