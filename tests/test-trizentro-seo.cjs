@@ -46,7 +46,7 @@ for(const oldName of detailFiles.slice(0,5)){
 let richResultEvents=0,ordinaryEventPages=0,trackedRegistrationPages=0;
 for(const name of detailFiles){
  const page=fs.readFileSync(base+'events/wedstrijden/'+name,'utf8');
- assert.ok(page.includes('event-save.js?v=20261117-cloudseason'),'Detail page must use shared account-aware season: '+name);
+ assert.ok(/<script src="\.\.\/event-save\.js\?v=[\w-]+" defer><\/script>/.test(page),'Detail page must use shared account-aware season: '+name);
  assert.ok(page.includes('account-config.js'),'Detail page missing account configuration: '+name);
  assert.ok(page.includes('TriZentroEventSaveId'),'Detail page missing save event identity: '+name);
  assert.ok(page.includes('/events/?ra_alert='),'Detail page missing direct Inschrijfradar signup: '+name);
