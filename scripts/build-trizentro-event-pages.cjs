@@ -131,6 +131,7 @@ function egmondCombi(event){
  return '<section class="prep-card" aria-labelledby="egmondCombiHeading"><h2 id="egmondCombiHeading">JOIN Combiklassement</h2>'
   + '<p>Het JOIN Combiklassement combineert Egmond-Pier-Egmond op 9 januari met de kwart of halve marathon op 10 januari. Beide loopafstanden zijn uitverkocht en de wachtlijst is gesloten. Check de officiële voorwaarden als je al voor beide wedstrijden bent ingeschreven.</p>'
   + '<p><a href="/events/wedstrijden/'+safe(filename(race))+'">'+partner.label+'</a></p>'
+  + '<p><a href="/egmond/">Bekijk en deel het Egmond-weekend ↗</a></p>'
   + '<a href="https://www.gpgrootegmondpieregmond.nl/combiklassement">Officiële voorwaarden JOIN Combiklassement ↗</a></section>';
 }
 function relatedRaces(event){
