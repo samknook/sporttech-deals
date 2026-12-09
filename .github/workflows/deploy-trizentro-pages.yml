@@ -224,7 +224,8 @@ jobs:
                grep -Fq 'function registrationCardStatus(e)' /tmp/tri-calendar &&
                grep -Fq 'Inschrijving gesloten volgens bron' /tmp/tri-calendar &&
                grep -Fq 'Directe inschrijflink beschikbaar' /tmp/tri-calendar &&
-               grep -Fq 'atleta.cc/e/nhIVGRx4Tk9h' /tmp/tri-calendar; then
+               grep -Fq 'www.egmondhalvemarathon.nl/ticket-resale' /tmp/tri-calendar &&
+               ! grep -Fq 'atleta.cc/e/nhIVGRx4Tk9h' /tmp/tri-calendar; then
               echo 'Latest registration filter, direct links and honest status labels live'
               exit 0
             fi
