@@ -5,7 +5,7 @@ const button=document.getElementById('saveRace');
 const id=window.TriZentroEventSaveId;
 if(!button||!/^ra-\d{1,8}$/.test(id))return;
 const store='raceatlas-saved-v2',config=window.RACEATLAS_ACCOUNT_CONFIG||{};
-let client=null,user=null,cloud=false,saved=false,busy=true;
+let client=null,user=null,cloud=false,saved=false,busy=true,retryRead=false;
 const note=document.createElement('p');
 note.className='event-save-note';
 note.setAttribute('role','status');
@@ -24,12 +24,12 @@ function localWrite(active){
 function render(message){
  button.disabled=busy;
  button.setAttribute('aria-pressed',String(saved));
- button.textContent=busy?'Moment…':saved?'✓ Bewaard in mijn seizoen':'☆ Bewaar in mijn seizoen';
- next.style.display=!busy&&saved?'inline-block':'none';
- note.textContent=message|| (cloud?'Je seizoen wordt met je account gesynchroniseerd.':'Opgeslagen op dit apparaat. Log in om je seizoen op andere apparaten te zien.');
+ button.textContent=busy?'Moment…':retryRead?'Opnieuw proberen':saved?'✓ Bewaard in mijn seizoen':'☆ Bewaar in mijn seizoen';
+ next.style.display=!busy&&!retryRead&&saved?'inline-block':'none';
+ note.textContent=message|| (cloud?'Je seizoen wordt met je account gesynchroniseerd.':(saved?'Bewaard op dit apparaat.':'Je kunt deze wedstrijd op dit apparaat bewaren.'));
 }
 async function refresh(){
- busy=true;render('Seizoensstatus ophalen…');
+ busy=true;retryRead=false;render('Seizoensstatus ophalen…');
  try{
   if(client){
    const response=await client.auth.getUser();
@@ -43,14 +43,13 @@ async function refresh(){
   }
   cloud=false;saved=localRead().includes(id);busy=false;render();
  }catch(error){
-  // If an account could be signed in, do not write local data and falsely promise cloud sync.
-  const session=client?await client.auth.getSession().catch(()=>({data:{session:null}})):null;
-  if(session?.data?.session){busy=true;render('Accountopslag tijdelijk niet bereikbaar. Probeer het opnieuw.');return}
-  cloud=false;user=null;saved=localRead().includes(id);busy=false;render();
+  // The account state is uncertain. Let the athlete retry the read before changing the season.
+  retryRead=true;busy=false;render('Je seizoen kon niet worden opgehaald. Probeer het opnieuw.');
  }
 }
 button.addEventListener('click',async()=>{
  if(busy)return;
+ if(retryRead){await refresh();return}
  busy=true;render('Wijziging opslaan…');
  const target=!saved;
  try{
