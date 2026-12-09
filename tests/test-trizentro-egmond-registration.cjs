@@ -27,5 +27,6 @@ test('Generated Egmond pages give accurate JOIN guidance without a stale entry C
  for (const page of [run,bike]) {
   assert.match(page,/Beide loopafstanden zijn uitverkocht en de wachtlijst is gesloten/);
   assert.match(page,/Officiële voorwaarden JOIN Combiklassement/);
+  assert.match(page,/href="\/egmond\/">Bekijk en deel het Egmond-weekend/);
  }
 });
