@@ -29,3 +29,14 @@ test('the filter and the card use the same available-registration catalogue fiel
   assert.match(event.registrationUrl,/^https:\/\//,'Unsafe registration link '+event.id);
  }
 });
+
+test('the Ronde van Noord-Holland detail page counts its shared official entry URL as a registration click',()=>{
+ const race=events.find(event=>event.id==='ra-355');
+ assert.equal(race.registrationUrl,race.officialEventUrl);
+ const page=fs.readFileSync('docs/events/wedstrijden/ronde-van-noord-holland-ra-355.html','utf8');
+ const panel=page.split('aria-labelledby="raceActionHeading">')[1].split('</section>')[0];
+ const links=[...panel.matchAll(/<a\b[^>]*>/g)].map(match=>match[0]);
+ const entries=links.filter(link=>link.includes('href="'+race.registrationUrl+'"'));
+ assert.equal(entries.length,1);
+ assert.match(entries[0],/data-ra-outbound="registration"/);
+});
