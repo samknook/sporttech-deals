@@ -50,7 +50,8 @@ for(const c of availableConfigs){
  const cards=matches.map(e=>{
   const date=new Date(e.date+'T12:00:00Z').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
   const href='/events/wedstrijden/'+file(e);
-  return '<li class="race"><a class="race-title" href="'+esc(href)+'">'+esc(e.name)+'</a><p>'+esc(date)+' · '+esc(e.place||'Nederland')+' · '+esc(e.distance||e.discipline||e.sport)+'</p><a class="source" href="'+esc(e.officialEventUrl)+'" target="_blank" rel="noopener noreferrer">Officiële organisator</a></li>';
+  const entryNote=c.halfMarathon&&e.registrationStatusNote?'<p class="race-entry-note">'+esc(e.registrationStatusNote)+'</p>':'';
+  return '<li class="race"><a class="race-title" href="'+esc(href)+'">'+esc(e.name)+'</a><p>'+esc(date)+' · '+esc(e.place||'Nederland')+' · '+esc(e.distance||e.discipline||e.sport)+'</p>'+entryNote+'<a class="source" href="'+esc(e.officialEventUrl)+'" target="_blank" rel="noopener noreferrer">Officiële organisator</a></li>';
  }).join('\n');
  const links=availableConfigs.filter(x=>x.slug!==c.slug).map(x=>'<a href="/ontdek/'+esc(x.slug)+'/">'+esc(x.title)+'</a>').join(' · ');
  const document='<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
