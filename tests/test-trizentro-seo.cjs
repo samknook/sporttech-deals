@@ -127,12 +127,13 @@ const halfHub=fs.readFileSync(base+'ontdek/halve-marathons-2027/index.html','utf
 for(const [race, text] of [
  ['CPC Loop Den Haag',/halve marathon uitverkocht/i],
  ['Venloop',/halve marathon is uitverkocht/i],
+ ['Stevensloop',/halve marathon is uitverkocht/i],
 ]){
  const card=halfHub.match(new RegExp('>('+race+')</a>[\\s\\S]*?</li>'))?.[0];
  assert.ok(card,'Expected half-marathon card: '+race);
  assert.match(card,/class="race-entry-note"/);
  assert.match(card,text);
 }
-const stevensloop=halfHub.match(/>Stevensloop<\/a>[\s\S]*?<\/li>/)?.[0];
-assert.ok(stevensloop);
-assert.doesNotMatch(stevensloop,/race-entry-note|uitverkocht/i);
+const eindhoven=halfHub.match(/>ASML Marathon Eindhoven 2027<\/a>[\s\S]*?<\/li>/)?.[0];
+assert.ok(eindhoven);
+assert.doesNotMatch(eindhoven,/race-entry-note[^>]*>[^<]*uitverkocht/i);
