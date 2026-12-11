@@ -30,3 +30,29 @@ test('Generated Egmond pages give accurate JOIN guidance without a stale entry C
   assert.match(page,/href="\/egmond\/">Bekijk en deel het Egmond-weekend/);
  }
 });
+test('Egmond landing records a campaign and attributes both race detail pages in the same tab',async()=>{
+ const vm=require('node:vm');
+ const landing=fs.readFileSync('docs/egmond/index.html','utf8');
+ const script=landing.match(/<script src="\/([^"?]+)(?:\?[^"]*)?" defer><\/script>/);
+ assert.ok(script,'Campaign landing must load the shared deferred tracker');
+ assert.equal(script[1],'raceatlas/tracking.js');
+ const tracker=fs.readFileSync('docs/'+script[1],'utf8');
+ for(const id of ['ra-0','ra-460']){
+  const storage=new Map(), beacons=[];
+  function page(search,eventId){
+   vm.runInNewContext(tracker,{
+    URL,URLSearchParams,Blob,
+    window:{TriZentroEventSaveId:eventId},
+    location:{hostname:'trizentro.com',search},
+    document:{readyState:'complete',visibilityState:'visible',referrer:eventId?'https://trizentro.com/egmond/':'',addEventListener(){}},
+    sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
+    navigator:{sendBeacon:(_,blob)=>{beacons.push(blob);return true;}}
+   });
+  }
+  page('?utm_source=email&utm_medium=outreach&utm_campaign=egmond_qa',undefined);
+  page('',id);
+  const hits=await Promise.all(beacons.map(async blob=>JSON.parse(await blob.text())));
+  assert.deepEqual(hits[0],{eventId:'ra-site',kind:'site_view',channel:'email',campaign:'egmond_qa'});
+  assert.deepEqual(hits[2],{eventId:id,kind:'detail_view',channel:'email',campaign:'egmond_qa'});
+ }
+});
