@@ -24,3 +24,13 @@ test('verified RBR Almere and Rotterdam dates and direct registration URLs are r
   assert.equal(race.registrationInfoUrl,'https://live.challenge-family.com/php/trihard.html');
  }
 });
+test('Almere championship designation applies only to the long course on both public routes',()=>{
+ const race=events.find(x=>x.id==='ra-219');
+ const label='Kort 5-28-5 km / Lang 10-56-10 km (NK en AGK middenafstand)';
+ assert.equal(race.distance,label);
+ const detail=fs.readFileSync('docs/events/wedstrijden/rbr-almere-2027-ra-219.html','utf8');
+ const hub=fs.readFileSync('docs/ontdek/duatlons-2027/index.html','utf8');
+ assert.ok(detail.includes(label));
+ assert.ok(hub.includes(label));
+ assert.match(detail,/id="saveRace"/);
+});
