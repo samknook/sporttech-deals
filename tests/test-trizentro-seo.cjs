@@ -137,3 +137,11 @@ for(const [race, text] of [
 const eindhoven=halfHub.match(/>ASML Marathon Eindhoven 2027<\/a>[\s\S]*?<\/li>/)?.[0];
 assert.ok(eindhoven);
 assert.doesNotMatch(eindhoven,/race-entry-note[^>]*>[^<]*uitverkocht/i);
+const heuvelrug='heuvelrug-triathlon-2027-ra-472.html';
+const triHub=fs.readFileSync(base+'ontdek/triatlons-2027/index.html','utf8');
+const heuvelrugDetail=fs.readFileSync(base+'events/wedstrijden/'+heuvelrug,'utf8');
+assert.ok(triHub.includes(heuvelrug),'Heuvelrug must appear in the triathlon hub');
+assert.ok(heuvelrugDetail.includes('AGK sprint: 750 m zwemmen / 20 km fietsen / 5 km lopen'));
+assert.ok(heuvelrugDetail.includes('vrijdag 18 december 2026'));
+assert.ok(heuvelrugDetail.includes('id="saveRace"'));
+assert.ok(!heuvelrugDetail.includes('data-ra-outbound="registration"'),'Do not show a direct registration action before verification');
