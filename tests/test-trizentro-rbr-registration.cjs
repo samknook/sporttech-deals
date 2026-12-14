@@ -34,3 +34,19 @@ test('Almere championship designation applies only to the long course on both pu
  assert.ok(hub.includes(label));
  assert.match(detail,/id="saveRace"/);
 });
+test('Veluwe series lists official date-only pre-entry cutoffs without claiming capacity',()=>{
+ for(const [id,date,form,label,path] of [
+  ['ra-202','2026-12-16','2026121951075','16 december 2026','run-bike-run-oldebroek-ra-202'],
+  ['ra-206','2027-02-03','2027020651075','3 februari 2027','hydro-run-bike-run-nijkerk-2027-ra-206'],
+ ]){
+  const race=events.find(e=>e.id===id);
+  assert.equal(race.registrationStatus,'link_available');
+  assert.equal(race.registrationEndDate,date);
+  assert.equal(race.registrationUrl,'https://inschrijven.nl/form/'+form+'-nl');
+  const html=fs.readFileSync('docs/events/wedstrijden/'+path+'.html','utf8');
+  assert.ok(html.includes('t/m '+label));
+  assert.ok(html.includes(race.registrationUrl));
+  assert.ok(html.includes('mountainbike of gravelbike'));
+  assert.ok(html.includes('id="saveRace"'));
+ }
+});
