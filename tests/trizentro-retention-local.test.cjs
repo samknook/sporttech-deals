@@ -6,7 +6,7 @@ const a=html.indexOf('const EVENTS=')+'const EVENTS='.length,b=html.indexOf('];'
 const races=JSON.parse(html.slice(a,b));
 test('four verified 2027 run-bike-run races are uniquely available',()=>{
  for(const [id,date,host,registrationUrl] of [
-  ['ra-206','2027-02-06','www.veluwserunbikerun.nl'],
+  ['ra-206','2027-02-06','www.veluwserunbikerun.nl','https://inschrijven.nl/form/2027020651075-nl'],
   ['ra-210','2027-03-06','www.veluwserunbikerun.nl'],
   ['ra-214','2027-04-03','rbr-rotterdam.nl','https://in.njuko.com/rbr-rotterdam-20271786625155223'],
   ['ra-459','2027-04-17','www.veluwserunbikerun.nl']]){

@@ -40,10 +40,8 @@
       registrationInfoUrl:'https://www.veluwserunbikerun.nl/oldebroek/',
       source:'https://www.veluwserunbikerun.nl/reglement/',
       distance:'4 km lopen / 12,5 km fietsen / 3 km lopen',
-      sourceCheckedOn:'2026-11-12',sourceType:'organizer',
-      priceEur:20,priceStatus:'known',
-      registrationStatus:'check',
-      registrationStatusNote:'De organisatorsite noemt €20 per individuele deelnemer en €30 per duo. De actuele inschrijfstatus is niet afzonderlijk bevestigd.'
+      sourceType:'organizer',
+      priceEur:20,priceStatus:'known'
     },
     'ra-203':{
       date:'2026-12-20',dateEvidence:'official',
