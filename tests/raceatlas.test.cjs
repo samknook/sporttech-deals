@@ -101,8 +101,8 @@ test('Conflicting official prices are not presented as verified amounts',()=>{
  assert.match(kids.priceNote,/7,50/);
  assert.match(kids.priceNote,/6,00/);
  const ronde=events.find(e=>e.id==='ra-355');
- assert.match(ronde.registrationUrl,/rondevannoordholland\.nl\/inschrijven/);
- assert.match(ronde.registrationStatusNote,/tegenstrijdige statusmeldingen/);
+ assert.equal(ronde.registrationUrl,'https://atleta.cc/e/nhIVmBpb5zNl/tickets');
+ assert.equal(ronde.priceEur,undefined,'Price varies by distance and tier');
 });
 test('Detail display explains conflicting prices and exposes verification date',()=>{
  const details=fs.readFileSync(path.join(root,'details.js'),'utf8');
