@@ -30,9 +30,14 @@ test('the filter and the card use the same available-registration catalogue fiel
  }
 });
 
-test('the Ronde van Noord-Holland detail page counts its shared official entry URL as a registration click',()=>{
+test('the Ronde van Noord-Holland detail page counts the 2027 Atleta URL as a registration click',()=>{
  const race=events.find(event=>event.id==='ra-355');
- assert.equal(race.registrationUrl,race.officialEventUrl);
+ assert.equal(race.registrationUrl,'https://atleta.cc/e/nhIVmBpb5zNl/tickets');
+ assert.notEqual(race.registrationUrl,race.officialEventUrl);
+ assert.equal(race.registrationEndDate,'2027-04-08');
+ assert.match(race.distance,/^40 \/ 85/);
+ assert.match(race.place,/Spierdijk/);
+ assert.match(race.registrationStatusNote,/tarief geldt t\/m 31 december 2026/);
  const page=fs.readFileSync('docs/events/wedstrijden/ronde-van-noord-holland-ra-355.html','utf8');
  const panel=page.split('aria-labelledby="raceActionHeading">')[1].split('</section>')[0];
  const links=[...panel.matchAll(/<a\b[^>]*>/g)].map(match=>match[0]);

@@ -50,3 +50,16 @@ test('Veluwe series lists official date-only pre-entry cutoffs without claiming 
   assert.ok(html.includes('id="saveRace"'));
  }
 });
+test('Sittard reuses the existing NK Sprint ID and links to the confirmed organizer',()=>{
+ const matches=events.filter(e=>e.id==='ra-153');
+ assert.equal(matches.length,1);
+ assert.equal(matches[0].date,'2027-04-24');
+ assert.equal(matches[0].registrationUrl,'https://mijn.triathlonbond.nl/calendar/events/4229');
+ const file='nk-duathlon-sprint-ra-153.html';
+ const hub=fs.readFileSync('docs/ontdek/duatlons-2027/index.html','utf8');
+ const page=fs.readFileSync('docs/events/wedstrijden/'+file,'utf8');
+ assert.ok(hub.includes(file));
+ assert.match(page,/Tom Dumoulin Bike Park/);
+ assert.match(page,/Stayeren is toegestaan/);
+ assert.match(page,/id="saveRace"/);
+});
