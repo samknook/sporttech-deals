@@ -145,3 +145,14 @@ assert.ok(heuvelrugDetail.includes('AGK sprint: 750 m zwemmen / 20 km fietsen / 
 assert.ok(heuvelrugDetail.includes('vrijdag 18 december 2026'));
 assert.ok(heuvelrugDetail.includes('id="saveRace"'));
 assert.ok(!heuvelrugDetail.includes('data-ra-outbound="registration"'),'Do not show a direct registration action before verification');
+const cyclingHub=fs.readFileSync(base+'ontdek/wielertochten-2027/index.html','utf8');
+for(const [file,opening] of [
+ ['ronde-van-de-stelling-van-amsterdam-ra-473.html','januari 2027'],
+ ['ronde-van-de-westfriese-omringdijk-ra-474.html','februari 2027'],
+]){
+ const detail=fs.readFileSync(base+'events/wedstrijden/'+file,'utf8');
+ assert.ok(cyclingHub.includes(file));
+ assert.ok(detail.includes(opening));
+ assert.ok(detail.includes('id="saveRace"'));
+ assert.ok(!detail.includes('data-ra-outbound="registration"'),'Do not use the old edition checkout');
+}
