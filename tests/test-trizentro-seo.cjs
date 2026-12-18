@@ -142,9 +142,10 @@ const triHub=fs.readFileSync(base+'ontdek/triatlons-2027/index.html','utf8');
 const heuvelrugDetail=fs.readFileSync(base+'events/wedstrijden/'+heuvelrug,'utf8');
 assert.ok(triHub.includes(heuvelrug),'Heuvelrug must appear in the triathlon hub');
 assert.ok(heuvelrugDetail.includes('AGK sprint: 750 m zwemmen / 20 km fietsen / 5 km lopen'));
-assert.ok(heuvelrugDetail.includes('vrijdag 18 december 2026'));
+assert.ok(heuvelrugDetail.includes('18 december 2026'));
+assert.ok(heuvelrugDetail.includes('standaard: 1.500 m zwemmen / 40 km fietsen / 10 km lopen'));
 assert.ok(heuvelrugDetail.includes('id="saveRace"'));
-assert.ok(!heuvelrugDetail.includes('data-ra-outbound="registration"'),'Do not show a direct registration action before verification');
+assert.match(heuvelrugDetail, /href="https:\/\/mijn\.triathlonbond\.nl\/calendar\/events\/4176"[^>]*data-ra-outbound="registration"/);
 const cyclingHub=fs.readFileSync(base+'ontdek/wielertochten-2027/index.html','utf8');
 for(const [file,opening] of [
  ['ronde-van-de-stelling-van-amsterdam-ra-473.html','januari 2027'],
