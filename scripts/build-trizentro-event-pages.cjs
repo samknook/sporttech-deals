@@ -45,6 +45,13 @@ const output=path.join(dir,'wedstrijden');
 fs.rmSync(output,{recursive:true,force:true});fs.mkdirSync(output,{recursive:true});
 const style=':root{font-family:Inter,system-ui,sans-serif;color:#102432;background:#f5f8fa}*{box-sizing:border-box}body{margin:0}a{color:inherit}header{background:#071925;color:#fff}header .inner{max-width:1080px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:12px}nav{display:flex;gap:16px}header a{font-size:13px;text-decoration:none;font-weight:800}header img{width:52px;height:39px}main{max-width:1000px;margin:auto;padding:25px 20px 80px}.back{font-size:13px;color:#486778;text-decoration:none}h1{font-size:clamp(28px,5vw,49px);line-height:1.12;letter-spacing:-.045em;margin:13px 0}.sub{color:#577184}.hero{background:#071925;color:#fff;border-radius:16px;overflow:hidden;margin:24px 0}.hero img{display:block;width:100%;height:245px;object-fit:cover}.hero div{padding:20px}.hero strong{font-size:21px}.hero p{font-size:12px;color:#cddfe4}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.fact{background:#fff;border:1px solid #dbe5ea;border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:7px}.fact span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#63818b;font-weight:800}.fact strong{font-size:14px;line-height:1.4;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.actions>*{padding:14px 18px;border-radius:10px;background:white;color:#153f34;border:1px solid #d6e2dc;min-height:49px;font-size:14px;font-weight:850;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}.actions .primary{background:#c7ff37;border-color:#c7ff37;color:#0b2619}.actions .tz-event-radar-link{background:#edf8e2;border-color:#b9dca6;color:#153f34}.actions .tz-event-radar-link:hover{background:#dff3cb;border-color:#a5cc8f}.event-share-status{color:#315e50;font-size:13px;margin:0 0 14px;min-height:0}.note{padding:16px;background:#fff;border:1px solid #dbe5ea;border-radius:12px;color:#5b7280;font-size:13px;line-height:1.65}.source{font-size:13px}.source a{color:#116146;font-weight:800}.related{padding:22px 0;margin-top:26px;border-top:1px solid #dce6e9}.related h2{font-size:23px;margin:4px 0 8px}.related>p{color:#587184;font-size:14px;line-height:1.55}.related-list{list-style:none;margin:18px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.related-race{padding:18px;background:white;border:1px solid #dbe5ea;border-radius:13px;min-width:0}.related-race a{color:#115c3b;font-weight:850;text-decoration:none;line-height:1.4}.related-race a:hover{text-decoration:underline}.related-race p{font-size:13px;color:#537184;line-height:1.55}.related-race small{color:#627786;font-size:12px}.related-more{display:inline-block;margin-top:8px;color:#115c3b;font-weight:800}.foot{padding-top:20px;border-top:1px solid #dce6e9;margin-top:30px;color:#667e88;font-size:12px}@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.fact{padding:11px}.fact strong{font-size:12px}.hero img{height:160px}.actions{display:grid;grid-template-columns:1fr 1fr}.actions .primary{grid-column:1/-1}.related-list{grid-template-columns:1fr}nav{gap:9px}main{padding:22px 15px 80px}}';
 const routeExamples={
+ 'ra-460':{
+  url:'https://www.gpgrootegmondpieregmond.nl/parcours',
+  label:'Officieel fietsparcours en detailkaarten',
+  startLocation:'Boulevard Noord, Egmond aan Zee',
+  summary:'De 38 km starten en finishen op Boulevard Noord. Onderweg wacht de trap bij de Noordpier, een klim van 800 m in Wijk aan Zee (tot 10%) en een technische strandpassage bij Castricum aan Zee.',
+  conditions:'Wind en getij bepalen hoeveel stevig zand je vindt. Bekijk het actuele getij bij de organisator via de parcourslink.',
+ },
  'ra-9':{
   url:'https://www.amstel.nl/toerversie?lang=nl',
   label:'Parcoursinformatie bij de organisator',
@@ -92,7 +99,7 @@ function courseAndWeather(event,official){
  const link=(url,label)=>url?'<a href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">'+safe(label)+' ↗</a>':'';
  const hasElevation=Number.isFinite(event.elevationGainM)&&event.elevationGainM>=0;
  const month=event.dateEvidence==='official'?Number(event.date?.slice(5,7)):Number(event.expectedMonth);
- const station=egmond?'De Kooy':event.id==='ra-11'?'Berkhout':'De Bilt';
+ const station=(egmond||event.id==='ra-460')?'De Kooy':event.id==='ra-11'?'Berkhout':'De Bilt';
  const climate=event.country==='Nederland'&&months[month-1]?
   '<p><strong>'+decimal.format(climateStations[station][month-1])+' °C</strong> gemiddeld dagmaximum in '+months[month-1]+' bij KNMI-station '+station+'.</p><p>Klimaatgemiddelde 1991–2020. '+link(climateSource,'KNMI-bron')+'</p>':
   '<p>Bekijk kort voor de wedstrijd het lokale weerbericht voor temperatuur, wind en neerslag.</p>';
@@ -100,6 +107,7 @@ function courseAndWeather(event,official){
  return '<div class="event-prep"><section class="prep-card"><h2>Parcours en hoogte</h2>'+
   (route?.mapImage?'<a href="'+safe(route.mapImage)+'" target="_blank" rel="noopener noreferrer"><img class="course-map" src="'+safe(route.mapImage)+'" alt="Parcourskaart Egmond Halve Marathon van de organisator" loading="lazy" onerror="this.remove()"></a>':'')+
   (routeUrl||gpxUrl?'':'<p>Er is nog geen parcourskaart toegevoegd.</p>')+
+  (route?.summary?'<p>'+safe(route.summary)+'</p>':'')+
   (hasElevation?'<p><strong>'+decimal.format(event.elevationGainM)+' m totale stijging</strong></p>':route?.elevationNote?'<p>'+safe(route.elevationNote)+'</p>':'')+
   '<div class="prep-links">'+link(routeUrl,valid(event.routeUrl)?'Bekijk parcourskaart':route?.label||'Bekijk parcourskaart')+link(profileUrl,'Hoogteprofiel')+link(gpxUrl,valid(event.gpxUrl)?'GPX-route':route?.gpxLabel||'GPX-route')+
   link(locationUrl,startLocation?'Startlocatie op de kaart':'Plaats op de kaart')+(!routeUrl&&!gpxUrl?link(official,'Parcoursinfo bij organisator'):'')+'</div></section>'+

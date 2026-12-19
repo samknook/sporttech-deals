@@ -24,6 +24,11 @@ test('Generated Egmond pages give accurate JOIN guidance without a stale entry C
  const bike=fs.readFileSync(base+'gp-groot-egmond-pier-egmond-ra-460.html','utf8');
  assert.match(run,/href="https:\/\/www\.egmondhalvemarathon\.nl\/ticket-resale"[^>]+>Officiële doorverkoop/);
  assert.doesNotMatch(run,/Naar inschrijving|nhIVGRx4Tk9h/);
+ assert.match(bike,/href="https:\/\/www\.gpgrootegmondpieregmond\.nl\/parcours"[^>]+>Officieel fietsparcours en detailkaarten/);
+ assert.match(bike,/De 38 km starten en finishen op Boulevard Noord/);
+ assert.match(bike,/trap bij de Noordpier.*800 m in Wijk aan Zee.*Castricum aan Zee/);
+ assert.doesNotMatch(bike,/Er is nog geen parcourskaart toegevoegd/);
+ assert.match(run,/href="https:\/\/www\.egmondhalvemarathon\.nl\/halve-marathon"[^>]+>Parcours bij de organisator/);
  for (const page of [run,bike]) {
   assert.match(page,/Beide loopafstanden zijn uitverkocht en de wachtlijst is gesloten/);
   assert.match(page,/Officiële voorwaarden JOIN Combiklassement/);
