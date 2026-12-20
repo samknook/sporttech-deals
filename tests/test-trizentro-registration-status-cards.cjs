@@ -26,3 +26,21 @@ test('status badges are rendered on calendar cards with safe escaped labels',()=
  assert.ok(card.includes('safe(registrationState.label)'),'Status text must be escaped');
  assert.ok(html.includes('.raRegistrationStatus--closed{'),'Closed status must be visually distinct');
 });
+test('Amsterdam 2027 keeps the full and half registration routes distinct',()=>{
+ const fullPath='tcs-amsterdam-marathon-ra-418.html';
+ const halfPath='mizuno-halve-marathon-amsterdam-ra-475.html';
+ const full=fs.readFileSync('docs/events/wedstrijden/'+fullPath,'utf8');
+ const half=fs.readFileSync('docs/events/wedstrijden/'+halfPath,'utf8');
+ assert.match(full,/€ 150,00/);
+ assert.match(full,/href="https:\/\/atleta\.cc\/e\/nhIVjqGNPxHl\/tickets"[^>]+>Naar inschrijving/);
+ assert.match(half,/De reguliere 21,1 km is uitverkocht/);
+ assert.match(half,/href="https:\/\/acties\.kwf\.nl\/event\/tcs-amsterdam-marathon-2027\/home"[^>]+>Voorwaarden KWF-fondsenwerving/);
+ assert.doesNotMatch(half,/Naar inschrijving|nhIVjqGNPxHl/);
+ assert.ok(full.includes(halfPath));
+ assert.ok(half.includes(fullPath));
+ assert.ok(full.includes('window.TriZentroEventSaveId="ra-418"'));
+ assert.ok(half.includes('window.TriZentroEventSaveId="ra-475"'));
+ for(const [hub,path] of [['halve-marathons-2027',halfPath],['marathons-2027',fullPath],['hardloopwedstrijden-noord-holland-2027',halfPath]]){
+  assert.ok(fs.readFileSync('docs/ontdek/'+hub+'/index.html','utf8').includes(path),hub);
+ }
+});
