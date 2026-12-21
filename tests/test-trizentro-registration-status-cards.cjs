@@ -44,3 +44,15 @@ test('Amsterdam 2027 keeps the full and half registration routes distinct',()=>{
   assert.ok(fs.readFileSync('docs/ontdek/'+hub+'/index.html','utf8').includes(path),hub);
  }
 });
+test('Texel beach race is one official listing without a stock or price claim',()=>{
+ const f=fs.readFileSync('docs/events/wedstrijden/nk-beachrace-texel-ra-476.html','utf8');
+ const catalogue=JSON.parse(fs.readFileSync('docs/app-catalogue.json','utf8')).events;
+ const matches=catalogue.filter(e=>e.id==='ra-476'||(/strandrace texel|beachrace texel/i.test(e.name)&&e.date==='2027-01-03'));
+ assert.equal(matches.length,1);
+ assert.equal(matches[0].date,'2027-01-03');
+ assert.match(f,/Ca\. 50 km wedstrijd \/ ca\. 34 km funklasse/);
+ assert.match(f,/Paal%209/);
+ assert.match(f,/href="https:\/\/beachraces\.eu\/product\/strandrit-texel\/"[^>]+>Officiële website/);
+ assert.doesNotMatch(f,/Naar inschrijving|Inschrijving open volgens bron/);
+ assert.match(f,/window\.TriZentroEventSaveId="ra-476"/);
+});
