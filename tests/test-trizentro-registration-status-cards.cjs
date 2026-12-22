@@ -56,3 +56,13 @@ test('Texel beach race is one official listing without a stock or price claim',(
  assert.doesNotMatch(f,/Naar inschrijving|Inschrijving open volgens bron/);
  assert.match(f,/window\.TriZentroEventSaveId="ra-476"/);
 });
+test('Heuvelrug retains its registration link and distinguishes prices and provisional course',()=>{
+ const f=fs.readFileSync('docs/events/wedstrijden/heuvelrug-triathlon-2027-ra-472.html','utf8');
+ assert.match(f,/Sprint € 60; standaard € 75 \(exclusief NTB-licentie\)/);
+ assert.match(f,/href="https:\/\/heuvelrugtriathlon\.nl\/parcours"[^>]+>Officiële parcourskaarten 2027/);
+ assert.match(f,/onder voorbehoud van lokale goedkeuring/);
+ assert.match(f,/href="https:\/\/mijn\.triathlonbond\.nl\/calendar\/events\/4176"[^>]+>Naar inschrijving/);
+ assert.match(f,/window\.TriZentroEventSaveId="ra-472"/);
+ assert.doesNotMatch(f,/Er is nog geen parcourskaart toegevoegd/);
+ assert.equal(JSON.parse(fs.readFileSync('docs/app-catalogue.json','utf8')).events.filter(e=>e.id==='ra-472').length,1);
+});
