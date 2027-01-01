@@ -1,27 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2027-01-01",
   "events": [
-    {
-      "id": "ra-84392020",
-      "name": "Sylvestercross",
-      "date": "2026-12-31",
-      "place": "Soest",
-      "sport": "Hardlopen",
-      "discipline": "Weg",
-      "distance": "Afstanden bij organisator",
-      "country": "Nederland",
-      "officialEventUrl": "https://www.savatletiek.nl/event/sylvestercross/",
-      "source": "https://www.savatletiek.nl/wedstrijden/kalender/",
-      "verifiedOn": "2026-11-17",
-      "dateEvidence": "official",
-      "registrationStatus": "check",
-      "status": "source",
-      "major": false,
-      "sourceType": "organizer",
-      "sourceMethod": "official_jsonld_event",
-      "locationName": "Soest"
-    },
     {
       "id": "ra-84716313",
       "name": "regio crosscompetitie 2",
