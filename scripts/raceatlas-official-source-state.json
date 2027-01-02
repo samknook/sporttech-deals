@@ -29,7 +29,7 @@
     "https://www.drenthe200.nl/": "1557745f6c3766d8c21c3d30e5709f9396a30cae92f8bd83ffc605db119e9e82",
     "https://www.drenthe200.nl/route-2026": "2d7bfafbfba2b3e1b87b3e84ae6270e530d74065b48c38f272a47d937b5e735f",
     "https://rtcprinsenbeek.nl/veldtoertocht/": "d04baa5a824d6bb6903cf84ff00064ec6fffc215bfeb645fe22e224f6c0f5d01",
-    "https://www.tempo-soest.nl/evenementen": "57e003f3a7c86f2e8703f2d33475847d981964637750b95e0abb1e3ee6100c91",
+    "https://www.tempo-soest.nl/evenementen": "610f1d452c250c980c3b5cea931db03536fd322ef1ad62ba0bf90b87ee6e25cb",
     "https://www.tempo-soest.nl/evenementen/zondagochtendclubrit-15-november---gravel--en-wegrit---koffie2go---09-30u": "270901614dec5eb7488c3012a78ae886756761a5ca101cee95640e4c0a96a64e",
     "https://www.tempo-soest.nl/evenementen/zondagochtendclubrit-22-november---gravel--en-wegrit---koffie2go---09-30u": "6fa95d385570d08ec4bcca4057c46b3b13588e5b00db8af7d3ad77869ccb8a07",
     "https://www.tempo-soest.nl/evenementen/zondagochtendclubrit-29-november---gravel--en-wegrit---koffie2go---09-30u": "849944b443cf9b3eb27fdd3340da091c05ae381f313b41b51691d78e592fcfba",
@@ -53,12 +53,12 @@
     "https://www.tcsamsterdammarathon.nl/kids-run": "cb9361d27584fba8058ea39695dcea84f31d2db1cf79f652d6b2220887c9e095",
     "https://www.lechampion.nl/groet-uit-schoorl-run-trekt-opnieuw-volle-startvakken": "23d43711c4317643c18eb57da33c67131437d11a8e8ae3d7b564be69cfb82f04",
     "https://www.lechampion.nl/members/verenigingsactiviteiten/pre-runs/egmond-halve-marathon": "5629178577c9e2de6c9f86d95aab382d8842e1796900e6c402e72cd4258bdbc1",
-    "https://www.avedam.nl/agenda/meeuwen.php": "983bf1161a721ab8246ea466bf726295ec35a9178d7fbcd91825c1e093c4a29e",
+    "https://www.avedam.nl/agenda/meeuwen.php": "7f9e6ea7b32f89c261b32fcccabacb33c9ed6a2a9c8ca1f5da63036183bea55b",
     "https://devilstrail.nl/evenementen/devils-crossduathlon-netl-kraggenburg/": "bca5ccc7ebba48af3fb1a48030b1da1901a4a05a77f7aa97aadf3e19409d85ee",
     "https://devilstrail.nl/evenementen/devils-trail-netl-kraggenburg/": "e1c08391cf644f09d028126d63bcb73eb395d74455472daa177551a8e38e75ad",
     "https://www.acwaterland.nl/twiskemolenloop/inschrijven/": "0ca1484e5933460dca2cdf9a859ba8003b947434aeac89470a429bc807da140f",
     "https://veluwerenners.nl/toertocht2": "d3aa9044f4f6b537cada4a2d119731f35f6279079bc20adc14de6ae7592e8472",
-    "https://www.tempo-soest.nl/": "d1402fc7348bd1ca9b8a0bb79eb300942acf659c3b981135be5073bddc8b89a7",
+    "https://www.tempo-soest.nl/": "1901a3a9c304f0cf8f7aaf57daf2259c4c8f56d6038182dfd05c076e6880bcdc",
     "https://www.adelaar.org/wielrennen/toerfietsen/rittenkalender/": "1570389dc85dd8875e1e540a47f15d0a03733532df9cb517db86327796b85ce8",
     "https://www.wstexel.nl/": "9807023f46878e0a24e1eeca36207de45e886285c61f4b507964c3a38ebecb3f",
     "https://wtczijtaart.nl/": "9add1e8121dd8cb984398403e1d1a17ecb059bab583da6639289cb7e1d790f0c",
@@ -84,6 +84,9 @@
     "https://www.tcsamsterdammarathon.nl/inschrijving-2027-geopend": "a4fe119f04c28de421816d738cfb071795864fb37ecce978ef42820052d7ddb6",
     "https://www.lechampion.nl/inschrijving-tcs-amsterdam-marathon-2027-opent-op-zaterdag-19-december": "446f5ea4e584deed7ab845deb22916876fc6495f1c561f8507408ee9c609838e",
     "https://www.lechampion.nl/amphia-blijft-vitaliteitspartner-van-de-amgen-singelloop-breda": "eeada0d86cddd422b707edcc63cd9ebc80f80badfd1e43c3e6be87c5f4966290",
-    "https://www.tcsamsterdammarathon.nl/tcs-amsterdam-marathon-2027-opnieuw-snel-uitverkocht": "d5f98a1c31f43ccaf5e85d10ea05018e84a01e561d65bd73595fdfdf69ab756f"
+    "https://www.tcsamsterdammarathon.nl/tcs-amsterdam-marathon-2027-opnieuw-snel-uitverkocht": "d5f98a1c31f43ccaf5e85d10ea05018e84a01e561d65bd73595fdfdf69ab756f",
+    "https://www.tempo-soest.nl/evenementen/openingsrit---zondagochtendclubrit-14-maart---gravel--en-wegrit---koffie2go---09-30u": "fb2d3bc34e6f49fa468f0e1bf75c74a88d64822f79050cfd331d1e544ed3c09d",
+    "https://www.tempo-soest.nl/evenementen/zondagochtendclubrit-3-januari---gravel--en-wegrit---koffie2go---09-30u": "bfbd11a9cb7822f21e40236d8a6511f01dd74201de48fa1b4ce365a2f00f1d40",
+    "https://www.tempo-soest.nl/evenementen/zondagochtendclubrit-10-januari---gravel--en-wegrit---koffie2go---09-30u": "0be11809e497548618b392ea965c58f15b9170c2e91e15326d98e060d5f2238d"
   }
 }
